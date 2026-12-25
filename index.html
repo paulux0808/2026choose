@@ -2773,7 +2773,7 @@ function changesHTML(courseId, days = 14){
 
 /* ============ 로컬 캐시 & 비동기 동기화 ============ */
 let loading = false, loaded = false, job = null, lastLoad = 0, cachedAt = 0, cacheFull = false;
-let printing = false, printTimer = null;
+let printing = false;
 /* 시트를 읽는 방법(read*)을 바꿔 같은 시트가 다른 자료로 읽히게 되면 이 숫자를 올린다.
    옛 방법으로 읽은 사본과 견주면 바뀌지도 않은 것이 바뀌었다고 적힌다. (이전 판이 남긴 사본에는 v 가 없다) */
 const CACHE_V = 2;
@@ -4018,7 +4018,7 @@ const P = { max:11, min:6.2, ok:7.4 };
 const mm = v => v * 96 / 25.4;
 const pageRule = page => `@page{size:A4 ${page};margin:7mm}`;
 
-const KINDS = {
+const PAPERS = {
   tt:     { label:"주간 시간표",      page:"portrait",  opts:["teacher", "room"] },
   mx:     { label:"수강표",           page:"landscape", opts:[] },
   st:     { label:"학생 개인 시간표", page:"portrait",  opts:["teacher", "room"] },
@@ -4335,7 +4335,7 @@ function openPrint(customView = "", id = ""){
 }
 const printReady = v => v === "klass" ? !!S.ban : v === "teacher" ? !!S.teacher
   : v === "room" ? !!S.room : v === "roster" ? IX.course.has(S.course) : true;
-const pageOf = (kind, per) => kind === "st" && per === 4 ? "landscape" : KINDS[kind].page;
+const pageOf = (kind, per) => kind === "st" && per === 4 ? "landscape" : PAPERS[kind].page;
 
 function aimPrint(view, id, last){
   const kinds = kindsOf(view), kind = kinds.includes(last?.kind) ? last.kind : kinds[0];
@@ -4362,7 +4362,7 @@ function drawPrintOpts(scopes){
   const seg = (label, on, attr) => `<button type="button" style="flex:1" ${attr} aria-pressed="${on}">${label}</button>`;
 
   $("#pset").innerHTML = [
-    kinds.length > 1 ? box("인쇄물", kinds.map(k => pick("pk", k, KINDS[k].label, k === PR.kind)).join("")) : "",
+    kinds.length > 1 ? box("인쇄물", kinds.map(k => pick("pk", k, PAPERS[k].label, k === PR.kind)).join("")) : "",
     box("범위", scopes.map(([k, label, list]) => {
       const n = sheetsOf(PR.kind, list).length;
       return pick("ps", k, label, k === PR.scope, `${n}장`, !n);
@@ -4371,7 +4371,7 @@ function drawPrintOpts(scopes){
       [[1, "1명씩"], [4, "4명"]].map(([n, l]) => seg(l, PR.per === n, `id="pp-${n}" data-pp="${n}"`)).join("")}</div>`) : "",
     box("용지 방향", `<div class="seg" style="width:100%">${
       [["portrait", "세로"], ["landscape", "가로"]].map(([k, l]) => seg(l, PR.page === k, `data-po="${k}"`)).join("")}</div>`),
-    KINDS[PR.kind].opts.length ? box("표시 항목", `<div class="pset-wrap">${KINDS[PR.kind].opts.map(k => chkInput(PRINT_OPTS[k], "print", k)).join("")}</div>`) : ""
+    PAPERS[PR.kind].opts.length ? box("표시 항목", `<div class="pset-wrap">${PAPERS[PR.kind].opts.map(k => chkInput(PRINT_OPTS[k], "print", k)).join("")}</div>`) : ""
   ].join("");
   if(back) $("#pset").querySelector(back)?.focus({ preventScroll:true });
 }
