@@ -6,6 +6,14 @@
 <title>선택과목 워크스페이스</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="theme-color" content="#23493D">
+<meta name="apple-mobile-web-app-title" content="선택과목">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+/* 파일로 바로 열었을 때는 매니페스트를 읽을 수 없어 콘솔에 오류만 남는다. 웹에서 열었을 때만 단다. */
+if(/^http/.test(location.protocol)) document.head.appendChild(Object.assign(document.createElement("link"), { rel:"manifest", href:"manifest.webmanifest" }));
+</script>
 <script>
 (function(){
   try{
@@ -21,7 +29,7 @@
 <style>
 /* ==========================================================================
    선택과목 — 학사 시간표 & 이동수업 인텔리전스 워크스페이스
-   구글 시트 6개를 읽기 전용으로 조회·검증·조판한다.
+   구글 시트 7개를 읽기 전용으로 조회·검증·조판한다.
    ========================================================================== */
 
 :root {
@@ -1363,6 +1371,103 @@ kbd {
   color: var(--ink-4);
 }
 
+/* ---- 시트 점검 · 바뀐 내역 ---- */
+/* 보고서처럼 읽히게 한다 — 상자 대신 괘선, 색은 뜻이 있을 때만(고칠 곳·새로 바뀐 것·못 읽은 시트) */
+.health-pill[data-news]::after {
+  content: "바뀜 " attr(data-news);
+  margin-right: -3px;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: var(--accent);
+  color: var(--bg-surface);
+  font-weight: 700;
+}
+#hbody h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0 4px 7px;
+  border-bottom: 2px solid var(--ink-2);
+  font-size: var(--f-md);
+  color: var(--ink-1);
+}
+#hbody h3:first-child { margin-top: 0; }
+#hbody h3 b { font-size: var(--f-sm); color: var(--ink-2); }
+#hbody h3 b.is-fix, .iss.is-fix > summary b { color: var(--warn-ink); }
+.iss { border-bottom: 1px solid var(--line-2); }
+.iss summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 4px;
+  font-size: var(--f-sm);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.iss summary::-webkit-details-marker { display: none; }
+.iss summary::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 0 2px;
+  border: solid var(--ink-3);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.iss[open] summary::before { transform: rotate(45deg); }
+.iss summary:hover { background: var(--bg-hover); }
+.iss summary > span { flex: 1; min-width: 0; }
+.iss summary b { flex: none; }
+.iss summary small { margin-left: 4px; font-size: var(--f-xs); font-weight: 500; color: var(--ink-3); }
+.iss summary em { margin-left: 4px; font-style: normal; font-size: var(--f-xs); color: var(--accent); }
+.iss p { padding: 0 4px 8px 23px; font-size: var(--f-xs); color: var(--ink-2); }
+.iss ul { margin: 0 0 8px 23px; border-top: 1px solid var(--line-1); }
+.iss li + li { border-top: 1px solid var(--line-1); }
+.go-line {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 4px;
+  text-align: left;
+  font-size: var(--f-sm);
+  color: var(--ink-1);
+}
+.go-line time { flex: none; min-width: 5em; color: var(--ink-3); }
+.go-line span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.iss .go-line { padding-left: 0; }
+button.go-line::after { content: "›"; flex: none; color: var(--ink-3); }
+button.go-line:hover { background: var(--bg-hover); color: var(--accent); }
+.iss-none { padding: 10px 4px; border-bottom: 1px solid var(--line-2); font-size: var(--f-sm); color: var(--ink-2); }
+.iss-note { padding: 6px 4px 0; font-size: var(--f-xs); color: var(--ink-3); }
+.src-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: var(--f-sm);
+}
+.src-row b { font-weight: 700; }
+.src-row span { color: var(--ink-2); }
+.src-row em { grid-column: 2 / -1; font-style: normal; font-size: var(--f-xs); color: var(--danger-ink); }
+.src-foot { display: flex; align-items: center; gap: 10px; padding: 10px 4px 0; font-size: var(--f-xs); color: var(--ink-3); }
+.src-foot p { flex: 1; }
+.chg {
+  margin: 12px 0;
+  border-top: 2px solid var(--ink-2);
+  border-bottom: 1px solid var(--line-2);
+  font-size: var(--f-xs);
+}
+.chg > b { display: block; padding: 6px 4px; }
+.chg .go-line { padding: 5px 4px; border-top: 1px solid var(--line-1); font-size: var(--f-xs); }
+.chg summary { padding: 6px 4px; border-top: 1px solid var(--line-1); cursor: pointer; color: var(--ink-3); }
+
 /* ---- 반응형 ---- */
 @media (max-width: 960px) {
   .bar-main { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
@@ -1575,18 +1680,18 @@ kbd {
   </div>
 </dialog>
 
-<!-- 데이터 출처 & 정합성 점검 센터 -->
+<!-- 시트 점검 · 바뀐 내역 · 읽어 온 시트 -->
 <dialog id="hdlg" class="modal-center" aria-labelledby="htitle">
   <div class="dh">
-    <h2 id="htitle">자료 출처 및 정합성 점검</h2>
-    <button class="btn btn-sm" data-a="reload" type="button">지금 새로고침</button>
+    <h2 id="htitle">시트 점검과 바뀐 내역</h2>
+    <button class="btn btn-sm" data-a="reload" type="button">새로고침</button>
     <button class="btn btn-icon btn-sm btn-ghost" data-a="close" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="db" id="hbody"></div>
   <div class="df">
-    <span id="cacheInfo" style="font-size:var(--f-xs);color:var(--ink-3);flex:1"></span>
-    <button class="btn btn-sm" data-a="clear" id="clearBtn" type="button">기기 사본 비우기</button>
-    <button class="btn btn-primary" data-a="close" type="button">확인</button>
+    <button class="btn" id="hCopy" type="button">점검 내역 복사</button>
+    <span class="grow"></span>
+    <button class="btn btn-primary" data-a="close" type="button">닫기</button>
   </div>
 </dialog>
 
@@ -1620,13 +1725,13 @@ kbd {
 const CONFIG = Object.freeze({
   SHEET_ID: "14E6B2_Idhly1Dmh33HTf0FYQFMKkxLSC1POzcAxr_vQ",
   SHEETS: [
-    { key:"s2",     gid:"0",          name:"2학년 신청",  kind:"student", grade:2 },
-    { key:"s3",     gid:"1935968761", name:"3학년 신청",  kind:"student", grade:3 },
-    { key:"s3j",    gid:"469016448",  name:"직업반 신청", kind:"student", grade:3, ban:7 },
-    { key:"lesson", gid:"1926478023", name:"반별시간표",  kind:"lesson" },
-    { key:"time",   gid:"863995751",  name:"슬롯시간",    kind:"time" },
-    { key:"c2",     gid:"606989081",  name:"2학년 강좌표", kind:"course", grade:2, lastRow:16, lastCol:"P" },
-    { key:"c3",     gid:"44867740",   name:"3학년 강좌표", kind:"course", grade:3, lastRow:40, lastCol:"AF" }
+    { key:"s2",     gid:"0",          name:"2학년 신청", tab:"2학년",  kind:"student", grade:2 },
+    { key:"s3",     gid:"1935968761", name:"3학년 신청", tab:"3학년",  kind:"student", grade:3 },
+    { key:"s3j",    gid:"469016448",  name:"직업반 신청", tab:"직업반", kind:"student", grade:3, ban:7 },
+    { key:"lesson", gid:"1926478023", name:"반별시간표", tab:"반별 시간표",  kind:"lesson" },
+    { key:"time",   gid:"863995751",  name:"슬롯시간", tab:"슬롯시간매핑",    kind:"time" },
+    { key:"c2",     gid:"606989081",  name:"2학년 강좌표", tab:"2학년 교실배치", kind:"course", grade:2, lastRow:16, lastCol:"P" },
+    { key:"c3",     gid:"44867740",   name:"3학년 강좌표", tab:"3학년 교실배치", kind:"course", grade:3, lastRow:40, lastCol:"AF" }
   ],
   POLL_MS: 600000, LOAD_MS: 20000
 });
@@ -1810,9 +1915,10 @@ function applyPrefs(){
 const RAW = { s2:[], s3:[], s3j:[], lesson:[], time:[], c2:[], c3:[] };
 const M = { students:[], courses:[], lessons:[], times:[] };
 const IX = { student:new Map(), course:new Map(), byKey:new Map(), teachers:[], rooms:[], classes:new Map(),
-             periods:new Map(), busyT:new Map(), busyR:new Map() };
+             periods:new Map(), busyT:new Map(), busyR:new Map(), dup:[] };
 const SRC = Object.fromEntries(CONFIG.SHEETS.map(x =>
-  [x.key, { name:x.name, gid:x.gid, rows:0, at:0, error:"", flags:[] }]));
+  [x.key, { name:x.name, gid:x.gid, rows:0, at:0, error:"", flags:[], cmp:false }]));
+/* 점검에서 찾은 것 { kind, level, text, go }. 갈래(kind)마다의 제목과 고칠 곳은 KINDS 에 있다. */
 const CROSS = [];
 let GAP = "", gapShut = false;
 const sheetLink = gid => `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/edit#gid=${gid}`;
@@ -1829,27 +1935,40 @@ function validate(raw){
   return t;
 }
 
-function fetchTable({ gid, range = "", headers = true }){
+/* 시트 한 토막을 한 번 물어본다. 시간 초과·연결 실패에는 again 을 달아 한 번 더 물어보게 한다. */
+function askSheet({ gid, range = "", headers = true }){
   return new Promise((res, rej) => {
     const cb = `sk_${gid}_${Date.now()}_${Math.random().toString(36).slice(2)}`;
     const el = document.createElement("script");
     let done = false;
-    const end = (err, raw) => {
+    const end = (err, raw, late) => {
       if(done) return;
       done = true;
-      clearTimeout(t); el.remove(); window[cb] = () => {};
-      setTimeout(() => { delete window[cb]; }, 60000);
+      clearTimeout(t); el.remove();
+      /* 시간이 지나 포기한 요청은 답이 언제든 올 수 있다. 빈 함수를 남겨 두지 않으면 그때 오류가 난다. */
+      if(late) window[cb] = () => {}; else delete window[cb];
       err ? rej(err) : res(raw);
     };
-    const t = setTimeout(() => end(new Error("응답 시간 초과")), CONFIG.LOAD_MS);
+    const again = m => Object.assign(new Error(m), { again:true });
+    const t = setTimeout(() => end(again("응답 시간 초과"), null, true), CONFIG.LOAD_MS);
     window[cb] = raw => { try{ end(null, validate(raw)); }catch(err){ end(err); } };
-    el.onerror = () => end(new Error("연결하지 못했습니다"));
+    el.onerror = () => end(again("연결하지 못했습니다"));
+    el.onload = () => end(again("시트 응답이 아닙니다 (공유 설정을 확인해 주세요)"));
     el.src = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq`
       + `?tqx=out:json;responseHandler:${cb}&gid=${gid}`
       + (range ? `&range=${encodeURIComponent(range)}` : "")
       + `&headers=${headers ? 1 : 0}&_=${Date.now()}`;
     document.body.appendChild(el);
   });
+}
+/* 스무 개 넘는 요청이 한꺼번에 나가 하나쯤 놓치는 일이 있다. 연결 탓이면 조금 쉬었다 한 번만 더 묻는다. */
+async function fetchTable(opt){
+  try{ return await askSheet(opt); }
+  catch(err){
+    if(!err.again || navigator.onLine === false) throw err;
+    await new Promise(r => setTimeout(r, 500 + Math.random() * 1000));
+    return askSheet(opt);
+  }
 }
 
 const label = c => String(c?.label ?? "").trim();
@@ -1858,10 +1977,15 @@ const finder = table => {
   return name => l.findIndex(x => x === name);
 };
 
+/* '3교시' '2학년' 은 숫자로 읽되 '1,2' '3-1' 처럼 숫자가 둘이면 0 — 앞의 것만 조용히 쓰지 않고 읽지 못했다고 알린다 */
+const whole = v => { const m = String(v ?? "").match(/^\D*(\d+)(?:\.0+)?\D*$/); return m ? +m[1] : 0; };
+const dayOf = v => v.replace(/요일$/, "");
+/* 읽지 못한 행. t:적을 말, u:관련 학번, k:점검 갈래(없으면 '읽지 못한 행') */
+const flagger = flags => (n, t, more) => { flags.push({ t:`${n + 2}행 · ${t}`, ...more }); };
+
 function readStudents(sheet, table){
   const head = (table.cols || []).map(label);
-  const flags = [], out = [];
-  const flag = (n, m) => { if(flags.length < 60) flags.push(`${n + 2}행 · ${m}`); };
+  const flags = [], out = [], flag = flagger(flags);
   let idI = head.findIndex(h => h.includes("학번"));
   let nameI = head.findIndex(h => h.includes("이름") || h.includes("성명"));
   if(idI < 0) idI = 0;
@@ -1870,17 +1994,17 @@ function readStudents(sheet, table){
   if(!cols.length) throw new Error("과목 열을 찾지 못했습니다");
 
   table.rows.forEach((r, n) => {
-    const id = cell(r, idI), name = cell(r, nameI);
+    const id = cell(r, idI).replace(/[\s,]/g, ""), name = cell(r, nameI);
     if(!id && !name) return;
-    if(!id || !name){ flag(n, id ? "이름이 비어 있습니다" : "학번이 비어 있습니다"); return; }
+    if(!id || !name){ flag(n, id ? `이름이 비어 있습니다: ${id}` : `학번이 비어 있습니다: ${name}`); return; }
     const m = id.match(/^(\d)(\d{2})(\d{2})$/);
-    if(!m) flag(n, `학번 형식을 읽을 수 없습니다: ${id}`);
     const subjects = {};
     for(const c of cols){
       const slot = cell(r, c.i);
       if(slot && slot !== "-" && slot !== "0") subjects[c.name] = slot;
     }
-    if(!Object.keys(subjects).length){ flag(n, `신청 과목이 없습니다: ${name}`); return; }
+    if(!Object.keys(subjects).length){ flag(n, `${id} ${name}`, { u:id, k:"none" }); return; }
+    if(!m) flag(n, `학번이 다섯 자리 숫자가 아니라 반을 알 수 없습니다: ${id} ${name}`, { u:id });
     /* 직업반은 학번의 반 자리가 원래 반을 가리키므로, 시트가 알려 준 반(sheet.ban)을 우선한다 */
     out.push({ id, name, grade:sheet.grade, ban:sheet.ban ?? (m ? num(m[2]) : 0), subjects, job:sheet.ban != null });
   });
@@ -1894,23 +2018,22 @@ function readLessons(table){
   const iR = at("수업장소") >= 0 ? at("수업장소") : 7;
   if(iG < 0 || iD < 0 || iP < 0 || iS < 0) throw new Error("학년·요일·교시·과목 열을 찾지 못했습니다");
 
-  const flags = [], out = [];
-  const flag = (n, m) => { if(flags.length < 60) flags.push(`${n + 2}행 · ${m}`); };
+  const flags = [], out = [], flag = flagger(flags);
   table.rows.forEach((r, n) => {
-    const grade = num(cell(r, iG)), day = cell(r, iD), period = num(cell(r, iP));
+    const grade = whole(cell(r, iG)), day = dayOf(cell(r, iD)), period = whole(cell(r, iP));
     const subject = cell(r, iS), slot = nSlot(cell(r, iL));
-    const ban = slot ? null : num(cell(r, iB));
-    if(!grade && !day && !subject) return;
-    if(!grade || !DAY_IX.has(day) || !period || !subject){
-      flag(n, !DAY_IX.has(day) ? (/^[토일]$/.test(day)
-          ? `${day}요일 수업은 시간표에 넣지 않습니다: ${subject || ""}`
-          : `요일을 읽을 수 없습니다: ${day || "빈 값"}`)
-        : !period ? `교시를 읽을 수 없습니다: ${cell(r, iP) || "빈 값"}`
-        : !grade ? "학년을 읽을 수 없습니다" : "과목이 비어 있습니다");
+    const ban = slot ? null : whole(cell(r, iB));
+    if(!cell(r, iG) && !day && !subject) return;
+    if(/^[토일]$/.test(day)){ flag(n, `${day}요일 ${subject}`, { k:"skip" }); return; }
+    /* 시간표는 9교시까지 그린다. 그보다 큰 값은 잘못 적힌 것이다. */
+    if(!(grade >= 1 && grade <= 3) || !DAY_IX.has(day) || !(period >= 1 && period <= 9) || !subject){
+      flag(n, !DAY_IX.has(day) ? `요일을 읽을 수 없습니다: ${day || "빈 값"}`
+        : !(period >= 1 && period <= 9) ? `교시를 읽을 수 없습니다: ${cell(r, iP) || "빈 값"}`
+        : !subject ? "과목이 비어 있습니다" : `학년을 읽을 수 없습니다: ${cell(r, iG) || "빈 값"}`);
       return;
     }
-    if(!slot && !ban){ flag(n, `슬롯도 반도 없습니다: ${subject}`); return; }
-    let bans = slot || iX < 0 ? [] : uniq(cell(r, iX).split(/[,，/\s]+/).map(v => parseInt(v, 10)).filter(Number.isFinite));
+    if(!slot && !ban){ flag(n, `슬롯이 없는데 반을 읽을 수 없습니다: ${subject} (반 '${cell(r, iB)}')`); return; }
+    let bans = slot || iX < 0 ? [] : uniq(cell(r, iX).split(/[,，·ㆍ/\s]+/).map(v => parseInt(v, 10)).filter(Number.isFinite));
     if(!slot && !bans.length) bans = inferBans(grade, ban, subject);
     out.push({ grade, ban, bans, day, period, subject,
                teacher:cell(r, iT), slot, room:room(cell(r, iR), grade, ban) });
@@ -1922,13 +2045,13 @@ function readTimes(table){
   const at = finder(table);
   const iG = at("학년"), iL = at("슬롯"), iD = at("요일"), iP = at("교시");
   if(iG < 0 || iL < 0 || iD < 0 || iP < 0) throw new Error("학년·슬롯·요일·교시 열을 찾지 못했습니다");
-  const flags = [], out = [];
+  const flags = [], out = [], flag = flagger(flags);
   table.rows.forEach((r, n) => {
-    const grade = num(cell(r, iG)), slot = nSlot(cell(r, iL));
-    const day = cell(r, iD), period = num(cell(r, iP));
-    if(!grade && !slot && !day) return;
-    if(!grade || !slot || !DAY_IX.has(day) || !period){
-      if(flags.length < 60) flags.push(`${n + 2}행 · 학년·슬롯·요일·교시를 읽을 수 없습니다`);
+    const grade = whole(cell(r, iG)), slot = nSlot(cell(r, iL));
+    const day = dayOf(cell(r, iD)), period = whole(cell(r, iP));
+    if(!cell(r, iG) && !slot && !day) return;
+    if(!(grade >= 1 && grade <= 3) || !slot || !DAY_IX.has(day) || !(period >= 1 && period <= 9)){
+      flag(n, `학년·슬롯·요일·교시를 읽을 수 없습니다: ${[iG, iL, iD, iP].map(i => cell(r, i) || "빈 값").join(" / ")}`);
       return;
     }
     out.push({ grade, slot, day, period });
@@ -1936,6 +2059,7 @@ function readTimes(table){
   return { items:out, flags };
 }
 
+/* gviz 는 한 열에 숫자와 글자가 섞이면 적은 쪽을 버린다. 그래서 강좌표는 슬롯마다 세 줄씩 잘라 읽는다. */
 async function readCourses(sheet){
   const [headTable, metaTable] = await Promise.all([
     fetchTable({ gid:sheet.gid, range:`A1:${sheet.lastCol}1`, headers:false }),
@@ -1952,35 +2076,47 @@ async function readCourses(sheet){
   });
   if(!groups.length) throw new Error("'학생수' 줄을 찾지 못했습니다 (강좌표 형식 확인)");
 
-  const blocks = await Promise.all(groups.map(g =>
-    fetchTable({ gid:sheet.gid, range:`C${g.at}:${sheet.lastCol}${g.at + 2}`, headers:false })
-      .then(t => ({ g, t }))));
+  const blocks = await Promise.allSettled(groups.map(g =>
+    fetchTable({ gid:sheet.gid, range:`C${g.at}:${sheet.lastCol}${g.at + 2}`, headers:false })));
+  const why = blocks.find(b => b.status === "rejected")?.reason;
+  if(why && blocks.every(b => b.status === "rejected")) throw why;
 
-  const out = [];
-  for(const { g, t } of blocks){
-    const nRow = t.rows[0], tRow = t.rows[1], rRow = t.rows[2];
+  const out = [], lost = [];
+  blocks.forEach((b, k) => {
+    const g = groups[k];
+    /* 한 슬롯을 놓쳤다고 나머지까지 버리지 않는다. 그 슬롯만 앞서 받은 것을 쓰고, 못 읽었다고 밝힌다. */
+    if(b.status === "rejected"){
+      lost.push(g.slot);
+      out.push(...RAW[sheet.key].filter(c => c.slot === g.slot));
+      return;
+    }
+    const [nRow, tRow, rRow] = b.value.rows;
     const n = Math.max(tRow?.c?.length || 0, rRow?.c?.length || 0, nRow?.c?.length || 0);
     for(let i = 0; i < n; i++){
       const subject = subjects[i + 2];
       const teacher = cell(tRow, i), place = room(cell(rRow, i), sheet.grade);
       if(!subject || (!teacher && !place)) continue;
-      const said = cell(nRow, i);
-      out.push({ grade:sheet.grade, slot:g.slot, subject, teacher, room:place,
-                 said:/^\d+$/.test(said) ? +said : null });
+      const said = cell(nRow, i).match(/^(\d+)\s*명?$/);
+      out.push({ grade:sheet.grade, slot:g.slot, subject, teacher, room:place, said:said ? +said[1] : null });
     }
-    if(!n && flags.length < 60) flags.push(`슬롯 ${g.slot} · 교사·장소 줄이 비어 있습니다`);
-  }
-  return { items:out, flags, rows:metaTable.rows.length };
+    if(!n) flags.push({ t:`슬롯 ${g.slot} · 교사·장소 줄이 비어 있습니다` });
+  });
+  return { items:out, flags, rows:metaTable.rows.length,
+           error:lost.length ? `슬롯 ${lost.join(", ")} 줄을 읽지 못했습니다 (${why.message})` : "" };
 }
 
 /* ============ 데이터 엮기 및 검증 ============ */
 function fillTeachers(){
+  const labels = new Set(M.lessons.map(r => `${r.grade} ${r.slot}`));
   for(const r of M.lessons){
     if(!r.slot) continue;
     const base = r.slot.charAt(0);
     const cand = M.courses.filter(c => c.grade === r.grade && nSubj(c.subject) === nSubj(r.subject)
       && (c.slot === r.slot || c.slot.charAt(0) === base));
-    let c = cand.find(x => x.slot === r.slot);
+    /* 강좌표는 W·W2 로 나뉘었는데 시간표에는 둘 다 'W' 로 적힌 분반 — 교사로 갈라야 W2 교사의 수업이 사라지지 않는다 */
+    let c = cand.length > 1 && r.slot === base
+      ? cand.find(x => shareTeacher(x.teacher, r.teacher) && (x.slot === base || !labels.has(`${x.grade} ${x.slot}`))) : null;
+    if(!c) c = cand.find(x => x.slot === r.slot);
     if(!c && r.teacher) c = cand.find(x => shareTeacher(x.teacher, r.teacher));
     if(!c && r.room) c = cand.find(x => x.room === r.room);
     if(!c && cand.length === 1) c = cand[0];
@@ -2019,6 +2155,11 @@ function lessonsFor(c, { fallback = true, needRoom = false } = {}){
 
 function build(){
   M.students = [...RAW.s2, ...RAW.s3, ...RAW.s3j].map(s => ({ ...s })).sort((a, b) => a.id.localeCompare(b.id));
+  /* 학번이 겹치면 뒤의 학생에게 (2) 를 붙여 둘 다 살린다. 그대로 두면 상세 화면이 늘 한 사람 것만 열린다. */
+  const same = new Map();
+  for(const s of M.students) (same.get(s.id) || same.set(s.id, []).get(s.id)).push(s);
+  IX.dup = [...same].filter(([, v]) => v.length > 1);
+  for(const [id, v] of IX.dup) v.forEach((s, i) => { if(i) s.id = `${id}(${i + 1})`; });
   M.lessons = RAW.lesson.map(r => ({ ...r }));
   M.times = RAW.time;
 
@@ -2059,7 +2200,7 @@ function build(){
 
   fillTeachers();
   fillRooms();
-  for(const c of M.courses) c.times = lessonsFor(c);
+  for(const c of M.courses) c.times = lessonsFor(c).sort((a, b) => DAY_IX.get(a.day) - DAY_IX.get(b.day) || a.period - b.period);
 
   IX.teachers = uniq([
     ...M.lessons.flatMap(r => teachersOf(r.teacher)),
@@ -2073,7 +2214,7 @@ function build(){
     if(!g || !b) return;
     if(!IX.classes.has(g)) IX.classes.set(g, new Set());
     IX.classes.get(g).add(b);
-};
+  };
   for(const s of M.students) put(s.grade, s.ban);
   for(const r of M.lessons){
     if(r.slot) continue;
@@ -2125,26 +2266,57 @@ const roomLessons = name => M.lessons.filter(r => r.room === name
 const bansOf = g => [...(IX.classes.get(g) || [])].sort((a, b) => a - b);
 const studentsOf = (g, b) => M.students.filter(s => s.grade === g && s.ban === b).sort((a, b2) => a.id.localeCompare(b2.id));
 
+/* 점검 갈래. fix 는 시트를 고쳐야 하는 것(머리의 단추가 세는 것), note 는 알아만 두면 되는 것.
+   적힌 순서대로 창에 나온다. how 는 시트를 고칠 사람이 읽을 말이라 앱 안의 이름 대신 탭 이름을 쓴다. */
+const KINDS = {
+  load:  ["fix", "읽지 못한 시트", "인터넷 연결과 시트 공유 설정(링크가 있는 모든 사용자 · 뷰어)을 확인해 주세요."],
+  short: ["fix", "덜 읽힌 신청 시트", "신청 탭에 걸린 필터나 숨긴 행을 풀어 주세요. 걸러 보려면 '필터 보기'를 쓰면 됩니다."],
+  row:   ["fix", "읽지 못한 행", "적힌 탭의 그 행을 고쳐 주세요."],
+  none:  ["fix", "신청 과목이 하나도 없는 학생", "신청 탭에 과목을 적어 주세요. 그때까지 명단에 나오지 않습니다."],
+  dup:   ["fix", "학번이 겹치는 학생", "신청 탭에서 학번을 고치거나 겹친 행을 지워 주세요. 그때까지 뒤의 학생은 학번에 (2)를 붙여 보여 줍니다."],
+  miss:  ["fix", "신청이 빠진 학생", "신청 탭에 빠진 슬롯을 적어 주세요. 학생 시간표에서 그 시간이 비어 보입니다."],
+  two:   ["fix", "한 슬롯에 두 과목을 신청한 학생", "신청 탭에서 한 과목만 남겨 주세요."],
+  count: ["fix", "강좌표 학생수와 신청 인원이 다른 강좌", "'교실배치' 탭의 학생수 줄이나 신청 탭 가운데 틀린 쪽을 고쳐 주세요."],
+  ghost: ["fix", "강좌표에 없는 강좌", "'교실배치' 탭에 강좌를 넣거나, 신청 탭의 과목·슬롯을 고쳐 주세요."],
+  twice: ["fix", "강좌표에 두 번 적힌 강좌", "'교실배치' 탭에서 한쪽을 지워 주세요. 지금은 위의 것만 씁니다."],
+  slot:  ["fix", "시간이 정해지지 않은 슬롯", "'슬롯시간매핑' 탭(숨김)에 요일과 교시를 적어 주세요."],
+  clashT:["fix", "같은 시간에 두 수업이 잡힌 교사", "'반별 시간표' 탭(숨김)의 요일·교시·교사를 고쳐 주세요. 선택과목 교사는 '교실배치' 탭을 따릅니다."],
+  clashR:["fix", "같은 시간에 두 수업이 잡힌 교실", "'반별 시간표' 탭(숨김)의 요일·교시·수업장소를 고쳐 주세요."],
+  teacher:["note", "담당 교사가 미정인 강좌", "정해지면 '교실배치' 탭에 적어 주세요."],
+  zero:  ["note", "신청한 학생이 없는 강좌", "열지 않는 강좌면 그대로 두어도 됩니다."],
+  few:   ["note", "일부만 신청한 슬롯", "모두가 듣는 슬롯이 아니면 그대로 두어도 됩니다."],
+  guess: ["note", "반별 시간표에 없는 강좌", "슬롯 시간으로 짐작해 '추정'이라고 보여 줍니다."],
+  twin:  ["note", "같은 과목이 두 곳에 적힌 교사", "합반 수업이면 그대로 두어도 됩니다."],
+  share: ["note", "여러 수업이 함께 쓰는 체육관·운동장", "나누어 쓰는 것이면 그대로 두어도 됩니다."],
+  skip:  ["note", "시간표에 넣지 않은 토·일 수업", ""]
+};
+const GYM = /체육관|운동장|강당/;
+
 /* 시트 간 정합성 및 충돌 감사 */
 function check(){
   CROSS.length = 0;
-  const add = t => { if(CROSS.length < 200) CROSS.push(t); };
+  const add = (kind, text, go) => CROSS.push({ kind, level:KINDS[kind][0], text, go });
   const name = c => `${gLabel(c.grade)} ${c.slot} · ${c.subject}`;
+  /* 아직 한 번도 못 받은 시트와는 견주지 않는다. 안 그러면 연결 문제가 자료 문제로 둔갑해 수십 건씩 쏟아진다. */
+  const got = (kind, g) => CONFIG.SHEETS.every(x => x.kind !== kind || (g && x.grade !== g) || x.ban != null || SRC[x.key].at > 0);
 
+  /* 필터에 가려진 학생은 듣는 슬롯마다 한 명씩 모자라게 나타난다. 여러 슬롯이 함께 모자라면 행이 덜 온 것이고,
+     한두 슬롯만 모자라면 신청이 바뀐 것이라 강좌별 대조(count)에 맡긴다. 인원은 가장 많이 모자란 슬롯으로 센다. */
   const tally = new Map();
   for(const c of M.courses){
-    if(c.said == null) continue;
-    const t = tally.get(c.grade) || { said:0, count:0 };
-    t.said += c.said; t.count += c.main;
-    tally.set(c.grade, t);
+    if(c.said == null || !got("student", c.grade)) continue;
+    if(!tally.has(c.grade)) tally.set(c.grade, new Map());
+    const t = tally.get(c.grade), b = c.slot.charAt(0);
+    t.set(b, (t.get(b) || 0) + c.said - c.main);
   }
   const short = [];
-  for(const [g, t] of [...tally].sort((a, b) => a[0] - b[0]))
-    if(t.said !== t.count){
-      add(`${gLabel(g)} — 강좌표 학생수 합계 ${t.said}명, 신청 시트 집계 ${t.count}명.`
-        + (t.count < t.said ? " 신청 시트에 필터나 숨긴 행이 있는지 확인하세요." : ""));
-      if(t.count < t.said) short.push(`${gLabel(g)} ${t.said - t.count}명`);
-    }
+  for(const [g, t] of [...tally].sort((a, b) => a[0] - b[0])){
+    const lack = [...t.values()].filter(n => n > 0);
+    if(!lack.length || lack.length * 2 < t.size) continue;
+    const n = Math.max(...lack);
+    add("short", `${gLabel(g)} — 강좌표 학생수에 견주어 ${n}명이 덜 읽혔습니다`);
+    short.push(`${gLabel(g)} ${n}명`);
+  }
 
   const was = GAP;
   GAP = short.length
@@ -2152,71 +2324,335 @@ function check(){
     : "";
   if(GAP !== was) gapShut = false;
 
-  for(const c of M.courses){
-    if(c.ghost) add(`${name(c)} — 강좌표 시트에 없습니다 (학생 신청 ${c.count}명)`);
-    else if(!c.count) add(`${name(c)} — 신청한 학생이 0명입니다`);
-    else if(c.said != null && c.said !== c.main)
-      add(`${name(c)} — 강좌표 기재 인원(${c.said}명)과 실제 신청(${c.main}명${c.job ? `, 직업반 ${c.job}명 별도` : ""}) 불일치`);
-    if(!c.ghost && !realTeacher(c.teacher)) add(`${name(c)} — 담당 교사가 미정입니다`);
-    if(!c.times.length) add(`${name(c)} — 배정된 수업 교시를 찾지 못했습니다`);
+  for(const [id, list] of IX.dup)
+    add("dup", `${id} — ${list.map(s => `${s.name}(${s.job ? "직업반" : gLabel(s.grade)} 탭)`).join(", ")}`, { u:list[1].id });
+
+  const once = new Set();
+  for(const c of [...RAW.c2, ...RAW.c3]){
+    const k = ckey(c.grade, c.slot, c.subject);
+    if(once.has(k)) add("twice", `${name(c)} — ${c.teacher || "교사 미정"} · ${c.room || "장소 미정"}`, { c:IX.byKey.get(k)?.id });
+    once.add(k);
   }
 
-  /* 학생이 한 슬롯을 비워 두면 그 시간이 시간표에서 통째로 빈다. 학년이 여는 슬롯과 대 본다. */
-  const offered = new Map();
-  for(const c of M.courses) (offered.get(c.grade) || offered.set(c.grade, new Set()).get(c.grade)).add(c.slot.charAt(0));
+  for(const c of M.courses){
+    const go = { c:c.id }, known = got("student", c.grade);
+    if(c.ghost){
+      if(got("course", c.grade)) add("ghost", `${name(c)} — 학생 ${c.count}명이 신청했습니다`, go);
+    }else if(known && !c.count && !c.said) add("zero", name(c), go);
+    else{
+      if(known && c.said != null && c.said !== c.main)
+        add("count", `${name(c)} — 강좌표 ${c.said}명, 신청 ${c.main}명${c.job ? ` (직업반 ${c.job}명은 빼고)` : ""}`, go);
+      if(!realTeacher(c.teacher)) add("teacher", name(c), go);
+    }
+    if(c.count && c.times[0]?.guess && got("lesson")) add("guess", name(c), go);
+  }
+
+  /* 학생이 한 슬롯을 비워 두면 그 시간이 시간표에서 통째로 빈다. 같은 학년 학생들이 실제로 고른 슬롯과 대 본다.
+     - 넷 가운데 셋이 고른 슬롯만 '모두 고르는 슬롯'으로 친다. 한 학생이 슬롯을 잘못 적었다고 온 학년이 걸리면 안 된다.
+     - 직업반은 몇 슬롯만 듣는 것이 정상이라 저희끼리만 견준다. */
+  const peers = new Map();
   for(const s of M.students){
-    const have = new Set(Object.values(s.subjects).map(v => nSlot(v).charAt(0)));
-    const miss = [...(offered.get(s.grade) || [])].filter(x => !have.has(x)).sort();
-    const bySlot = new Map();
+    const k = `${s.grade}${s.job ? "직업반" : ""}`;
+    if(!peers.has(k)) peers.set(k, []);
+    const slots = new Map();
     for(const [subject, slot] of Object.entries(s.subjects)){
       const b = nSlot(slot).charAt(0);
-      bySlot.set(b, [...(bySlot.get(b) || []), subject]);
+      slots.set(b, [...(slots.get(b) || []), subject]);
     }
-    for(const [b, list] of bySlot)
-      if(list.length > 1) add(`${s.id} ${s.name} — 슬롯 ${b} 에 두 과목을 신청했습니다 (${list.join(", ")})`);
-    if(miss.length) add(`${s.id} ${s.name} — 신청 시트에 슬롯 ${miss.join(", ")} 선택이 없어 그 시간이 비어 보입니다`);
+    peers.get(k).push([s, slots]);
+  }
+  for(const list of peers.values()){
+    const took = new Map();
+    for(const [, slots] of list) for(const b of slots.keys()) took.set(b, (took.get(b) || 0) + 1);
+    const must = [...took.keys()].filter(b => took.get(b) >= list.length * 0.75).sort();
+    for(const [s, slots] of list){
+      const miss = must.filter(b => !slots.has(b));
+      if(miss.length) add("miss", `${s.id} ${s.name} — 슬롯 ${miss.join(", ")} 신청이 없습니다`, { u:s.id });
+      for(const [b, subj] of slots)
+        if(subj.length > 1) add("two", `${s.id} ${s.name} — 슬롯 ${b} 에 ${subj.join(", ")}`, { u:s.id });
+    }
+    const { grade, job } = list[0][0];
+    if(!job) for(const b of [...took.keys()].sort())
+      if(!must.includes(b) && M.courses.some(c => c.grade === grade && c.slot.charAt(0) === b && !c.ghost))
+        add("few", `${gLabel(grade)} 슬롯 ${b} — ${list.length}명 가운데 ${took.get(b)}명`, { sl:`${grade}|${b}` });
   }
 
-  const slots = new Set(M.times.map(t => `${t.grade} ${t.slot}`));
-  const said = new Set();
-  for(const c of M.courses){
-    const k = `${c.grade} ${c.slot.charAt(0)}`;
-    if(said.has(k) || slots.has(k)) continue;
-    said.add(k);
-    add(`${gLabel(c.grade)} 슬롯 ${c.slot.charAt(0)} — 슬롯시간 시트에 정의되지 않았습니다`);
+  if(got("time")){
+    const slots = new Set(M.times.map(t => `${t.grade} ${t.slot}`)), bare = new Map();
+    for(const c of M.courses){
+      const k = `${c.grade} ${c.slot.charAt(0)}`;
+      if(!slots.has(k)) bare.set(k, [...(bare.get(k) || []), c]);
+    }
+    for(const list of bare.values())
+      add("slot", `${gLabel(list[0].grade)} 슬롯 ${list[0].slot.charAt(0)} — ${list.map(c => c.subject).join(", ")}`, { c:list[0].id });
   }
 
-  const clash = (whoOf, what) => {
+  const where = r => r.slot ? `[${r.slot}]` : `${r.grade}-${r.bans.length ? r.bans.join("·") : r.ban}`;
+  const clash = (whoOf, judge, line, go) => {
     const bag = new Map();
-    for(const r of M.lessons)
+    for(const r of M.lessons){
+      /* 신청이 없어 열리지 않는 강좌는 시간표에 남아 있어도 겹친 것이 아니다 */
+      if(r.slot && got("student", r.grade) && IX.byKey.get(ckey(r.grade, r.slot, r.subject))?.count === 0) continue;
       for(const who of whoOf(r)){
         const k = `${who}|${r.day}|${r.period}`;
-        if(!bag.has(k)) bag.set(k, { who, day:r.day, period:r.period, set:new Set() });
-        bag.get(k).set.add(r.subject);
+        if(!bag.has(k)) bag.set(k, { who, rows:[] });
+        bag.get(k).rows.push(r);
       }
-    for(const v of bag.values()){
-      if(v.set.size < 2) continue;
-      add(`${v.who} · ${v.day}요일 ${v.period}교시 — ${what} 중복 (${[...v.set].slice(0, 3).join(", ")})`);
+    }
+    for(const { who, rows } of bag.values()){
+      /* 분반·합반은 같은 과목이 여러 줄이다. 띄어쓰기만 다른 과목명도 같은 과목으로 본다. */
+      const kind = rows.length > 1 && judge(rows, uniq(rows.map(r => nSubj(r.subject))).length > 1);
+      if(kind) add(kind, `${who} — ${rows[0].day} ${rows[0].period}교시: ${uniq(rows.map(line)).join(" / ")}`, go(who));
     }
   };
-  clash(r => teachersOf(r.teacher).filter(realTeacher), "교사 수업");
-  /* 반 교실도 센다. 한 교실에서 같은 시간에 서로 다른 과목이 열릴 수는 없다 */
-  clash(r => r.room ? [r.room] : [], "장소 사용");
+  clash(r => teachersOf(r.teacher).filter(realTeacher),
+    (rows, differ) => differ ? "clashT" : uniq(rows.map(r => r.room).filter(x => x && !GYM.test(x))).length > 1 ? "twin" : "",
+    r => `${r.subject} ${where(r)} ${r.room === homeRoom(r) && !r.bans.length ? "" : r.room}`.trim(), t => ({ t }));
+  /* 반 교실도 센다. 한 교실에서 같은 시간에 서로 다른 과목이 열릴 수는 없다.
+     '반/국어과교실' 은 둘 중 한 곳에서 한다는 뜻이라 겹쳤다고 할 수 없고, 체육관은 여러 반이 나눠 쓴다. */
+  clash(r => r.room && !/^반\//.test(r.room) ? [r.room] : [],
+    (rows, differ) => !differ ? "" : GYM.test(rows[0].room) ? "share" : "clashR",
+    r => `${r.subject} ${where(r)} ${r.teacher}`.trim(), rm => ({ rm }));
+}
+
+/* 창과 머리의 단추가 함께 보는 점검 목록 — 시트별로 읽다 걸린 것 + 시트끼리 대 본 것 */
+function issueList(){
+  const out = [];
+  for(const x of CONFIG.SHEETS){
+    const v = SRC[x.key];
+    if(v.error) out.push({ kind:"load", level:"fix",
+      text:`'${x.tab}' 탭 — ${v.error}${v.at ? ` · ${whenText(v.at)} 자료로 보여 줍니다` : ""}` });
+    for(const f of v.flags){
+      /* 3학년 탭에 이름만 남은 직업반 학생은 직업반 탭에서 읽혔으니 빠진 것이 아니다 */
+      if(f.k === "none" && IX.student.has(f.u)) continue;
+      const kind = f.k || "row";
+      out.push({ kind, level:KINDS[kind][0], text:`'${x.tab}' 탭 ${f.t}`, go:f.u ? { u:f.u } : null });
+    }
+  }
+  return [...out, ...CROSS];
+}
+
+/* ============ 바뀐 내역 ============ */
+/* 새로 받은 자료를 앞서 받은 것(지난번 방문 때의 사본 포함)과 견줘 무엇이 바뀌었는지 적어 둔다.
+   시트의 수정 기록이 아니라 이 기기가 알아챈 기록이라, 적힌 시각은 바뀐 때가 아니라 확인한 때다. */
+const LOGK = "sk-log-v1", LOG_MAX = 300, HOLD_MS = 7 * 864e5;
+const blankLog = () => ({ items:[], held:{}, seen:0 });
+let LOG = blankLog();
+
+function loadLog(){
+  const l = read(LOGK, null);
+  LOG = l && l.sheetId === CONFIG.SHEET_ID && Array.isArray(l.items)
+    ? { items:l.items, held:l.held || {}, seen:l.seen || 0 } : blankLog();
+}
+const saveLog = () => write(LOGK, { sheetId:CONFIG.SHEET_ID, ...LOG });
+function clearLog(){ LOG = blankLog(); try{ localStorage.removeItem(LOGK); }catch{} updateHealthBadge(); }
+
+/* 시트 종류마다 무엇을 '같은 줄'로 볼지 */
+const rowKey = (kind, r) => kind === "student" ? r.id : kind === "time" ? `${r.grade}|${r.slot}`
+  : kind === "course" || r.slot ? ckey(r.grade, r.slot, r.subject) : `${r.grade}|${r.ban}|${r.day}|${r.period}`;
+function rowIndex(kind, rows){
+  const bag = new Map();
+  for(const r of rows){
+    const k0 = rowKey(kind, r);
+    let k = k0;
+    if(kind === "student") for(let n = 2; bag.has(k); n++) k = `${k0}(${n})`;
+    if(!bag.has(k)) bag.set(k, []);
+    bag.get(k).push(r);
+  }
+  return bag;
+}
+
+/* 줄 하나가 생기고(come) 없어지고(gone) 달라진(edit) 것을 우리말로.
+   x:적을 말, u·c·cls·sl:누르면 갈 곳, i·o:이 학생이 새로 들어간·빠진 강좌, g:여럿이면 한 줄로 묶을 이름 */
+const timesText = rows => uniq([...rows].sort((a, b) => DAY_IX.get(a.day) - DAY_IX.get(b.day) || a.period - b.period)
+  .map(r => `${r.day}${r.period}`)).join("·") || "없음";
+const setText = (rows, f) => uniq(rows.map(r => r[f]).filter(Boolean)).sort().join(", ") || "미정";
+const courseText = r => `${gLabel(r.grade)} ${r.slot} · ${r.subject}`;
+const DIFF = {
+  student:{
+    unit:"명이",
+    come:(k, [r], at) => ({ x:`${k} ${r.name} — ${at} 명단에 추가`, u:k, i:Object.entries(r.subjects).map(([s, v]) => ckey(r.grade, v, s)) }),
+    gone:(k, [r], at) => ({ x:`${k} ${r.name} — ${at} 명단에서 빠짐`, u:k, o:Object.entries(r.subjects).map(([s, v]) => ckey(r.grade, v, s)) }),
+    edit(k, [a], [b]){
+      const out = [];
+      if(a.name !== b.name) out.push({ x:`${k} ${b.name} — 이름 ${a.name} → ${b.name}`, u:k });
+      const slots = r => {
+        const m = new Map();
+        for(const [s, v] of Object.entries(r.subjects)){
+          const slot = nSlot(v), h = slot.charAt(0);
+          m.set(h, [...(m.get(h) || []), { s, slot, key:ckey(r.grade, slot, s) }]);
+        }
+        return m;
+      };
+      const A = slots(a), B = slots(b);
+      const text = l => l.map(v => v.slot.length > 1 ? `${v.s}[${v.slot}]` : v.s).sort().join(", ") || "없음";
+      for(const h of uniq([...A.keys(), ...B.keys()]).sort()){
+        const was = A.get(h) || [], now = B.get(h) || [];
+        const o = was.map(v => v.key).filter(x => !now.some(v => v.key === x));
+        const i = now.map(v => v.key).filter(x => !was.some(v => v.key === x));
+        if(!o.length && !i.length) continue;
+        const x = `${text(was)} → ${text(now)}`;
+        out.push({ x:`${k} ${b.name} — 슬롯 ${h} ${x}`, u:k, i, o,
+          g:`${h} ${x}`, min:10, all:n => ({ x:`${gLabel(b.grade)} 슬롯 ${h} — ${x} (${n}명)`, c:i[0] || o[0] }) });
+      }
+      return out;
+    }
+  },
+  course:{
+    unit:"강좌가",
+    come:(k, [r]) => ({ x:`${courseText(r)} — 강좌표에 추가`, c:k }),
+    gone:(k, [r]) => ({ x:`${courseText(r)} — 강좌표에서 빠짐`, c:k }),
+    edit:(k, [a], [b]) => [["teacher", "강좌표 교사"], ["room", "강좌표 장소"]].filter(([f]) => a[f] !== b[f])
+      .map(([f, l]) => ({ x:`${courseText(b)} — ${l} ${a[f] || "미정"} → ${b[f] || "미정"}`, c:k }))
+  },
+  time:{
+    unit:"슬롯이",
+    come:(k, rows) => ({ x:`${gLabel(rows[0].grade)} 슬롯 ${rows[0].slot} — 시간 없음 → ${timesText(rows)}`, sl:k }),
+    gone:(k, rows) => ({ x:`${gLabel(rows[0].grade)} 슬롯 ${rows[0].slot} — 시간 ${timesText(rows)} → 없음`, sl:k }),
+    edit(k, a, b){
+      const x = `${timesText(a)} → ${timesText(b)}`;
+      return timesText(a) === timesText(b) ? [] : [{ x:`${gLabel(b[0].grade)} 슬롯 ${b[0].slot} — 시간 ${x}`, sl:k }];
+    }
+  },
+  lesson:{
+    unit:"칸이",
+    come:(k, rows) => rows[0].slot ? { x:`${courseText(rows[0])} — 시간표에 추가 (${timesText(rows)})`, c:k }
+      : { x:`${cellName(rows[0])} — ${cellText(rows)} 추가`, cls:cellClass(rows[0]) },
+    gone:(k, rows) => rows[0].slot ? { x:`${courseText(rows[0])} — 시간표에서 빠짐 (${timesText(rows)})`, c:k }
+      : { x:`${cellName(rows[0])} — ${cellText(rows)} 빠짐`, cls:cellClass(rows[0]) },
+    edit(k, a, b){
+      const r = b[0], out = [];
+      if(r.slot){
+        const t = `${timesText(a)} → ${timesText(b)}`;
+        if(timesText(a) !== timesText(b)) out.push({ x:`${courseText(r)} — 시간 ${t}`, c:k,
+          g:`${r.grade} ${r.slot} ${t}`, min:2, all:() => ({ x:`${gLabel(r.grade)} 슬롯 ${r.slot} — 시간 ${t}`, sl:`${r.grade}|${r.slot}` }) });
+        for(const [f, l] of [["teacher", "시간표 교사"], ["room", "시간표 장소"]])
+          if(setText(a, f) !== setText(b, f)) out.push({ x:`${courseText(r)} — ${l} ${setText(a, f)} → ${setText(b, f)}`, c:k });
+        return out;
+      }
+      const cls = cellClass(r);
+      if(setText(a, "subject") !== setText(b, "subject"))
+        return [{ x:`${cellName(r)} — ${cellText(a)} → ${cellText(b)}`, cls }];
+      if(setText(a, "teacher") !== setText(b, "teacher")){
+        const t = `교사 ${setText(a, "teacher")} → ${setText(b, "teacher")}`;
+        out.push({ x:`${cellName(r)} ${r.subject} — ${t}`, cls, g:t, min:4, all:n => ({ x:`반별 시간표 ${n}칸 — ${t}`, t:setText(b, "teacher") }) });
+      }
+      if(setText(a, "room") !== setText(b, "room"))
+        out.push({ x:`${cellName(r)} ${r.subject} — 장소 ${setText(a, "room")} → ${setText(b, "room")}`, cls });
+      return out;
+    }
+  }
+};
+const cellClass = r => `${r.grade}-${r.bans[0] || r.ban}`;
+const cellName = r => `${r.bans.length ? `${r.grade}학년 ${r.bans.join("·")}반 분반 ${splitNo(r)}` : `${r.grade}-${r.ban}`} ${r.day} ${r.period}교시`;
+const cellText = rows => uniq(rows.map(r => `${r.subject}${r.teacher ? ` ${r.teacher}` : ""}`)).join(", ");
+
+/* 한 시트의 앞뒤를 견준다. hold 는 지난번에 한꺼번에 사라져 '필터일 수 있다'고 접어 둔 줄들이다.
+   그 줄이 다시 보이면 원래 있던 것이니 '추가'라고 적지 않고, 그사이 달라진 것만 적는다. */
+function diffSheet(sheet, was, now, hold){
+  const D = DIFF[sheet.kind], at = sheet.name;
+  const A = rowIndex(sheet.kind, was), B = rowIndex(sheet.kind, now);
+  for(const [k, v] of rowIndex(sheet.kind, hold)) if(!A.has(k)) A.set(k, v);
+  let gone = [...A.keys()].filter(k => !B.has(k)), come = [...B.keys()].filter(k => !A.has(k));
+  const lots = n => n >= Math.max(5, A.size * 0.03) || (n >= 3 && n > A.size * 0.2);
+  const list = [], held = [];
+
+  if(lots(gone.length - come.length)){
+    for(const k of gone) held.push(...A.get(k));
+    if(!hold.length) list.push({ x:`${at} — ${gone.length}${D.unit} 한꺼번에 보이지 않습니다. 필터나 숨긴 행일 수 있어 하나씩 적지 않습니다` });
+  }else if(lots(come.length - gone.length)){
+    list.push({ x:`${at} — ${come.length}${D.unit} 한꺼번에 늘었습니다. 필터나 숨긴 행이 풀린 것일 수 있어 하나씩 적지 않습니다` });
+  }else if(lots(gone.length)){
+    list.push({ x:`${at} — 크게 바뀌었습니다 (빠짐 ${gone.length}, 추가 ${come.length})` });
+  }else{
+    /* 이름이 같은 학생이 빠지고 들어왔으면 학번이 바뀐 것이다 */
+    if(sheet.kind === "student") for(const g of [...gone]){
+      const twin = come.filter(k => B.get(k)[0].name === A.get(g)[0].name);
+      if(twin.length !== 1) continue;
+      gone = gone.filter(k => k !== g); come = come.filter(k => k !== twin[0]);
+      list.push({ x:`${twin[0]} ${B.get(twin[0])[0].name} — 학번 ${g} → ${twin[0]}`, u:twin[0] }, ...D.edit(twin[0], A.get(g), B.get(twin[0])));
+    }
+    for(const k of gone) list.push(D.gone(k, A.get(k), at));
+    for(const k of come) list.push(D.come(k, B.get(k), at));
+  }
+
+  const edits = [];
+  for(const [k, b] of B) if(A.has(k)) edits.push(...D.edit(k, A.get(k), b));
+  /* 과목 이름 하나를 고치면 온 학년이 바뀐 것처럼 보인다. 똑같은 바뀜이 여럿이면 한 줄로 묶는다. */
+  const same = new Map();
+  for(const e of edits) if(e.g) same.set(e.g, (same.get(e.g) || 0) + 1);
+  const rest = edits.flatMap(e => {
+    const n = same.get(e.g) || 0;
+    if(!e.g || (n && n < e.min)) return [e];
+    same.delete(e.g);
+    return n ? [e.all(n)] : [];
+  });
+  list.push(...(rest.length > 60 ? [{ x:`${at} — 내용이 한꺼번에 많이 바뀌었습니다 (${rest.length}곳)` }] : rest));
+  return { list:list.map(({ g, min, all, ...e }) => e), held };
+}
+
+/* 적어 두고, 새로 적힌 것이 몇 건인지 돌려준다. b 는 견준 앞 자료를 받은 때 */
+function addLog(list, held){
+  const at = Date.now(), seen = new Set();
+  /* 다른 탭이 방금 같은 것을 적었을 수 있다. 강좌표와 시간표가 같은 말을 하는 일도 있다. */
+  for(const e of LOG.items) if(at - e.at < CONFIG.POLL_MS) seen.add(e.x);
+  const fresh = list.filter(e => !seen.has(e.x) && seen.add(e.x)).map(e => ({ at, ...e }));
+  LOG.held = held;
+  LOG.items = [...fresh, ...LOG.items].slice(0, LOG_MAX);
+  /* 자리가 모자라면 접어 둔 줄과 오래된 것부터 버린다 */
+  if(!saveLog()){ LOG.held = {}; LOG.items = LOG.items.slice(0, 60); saveLog(); }
+  return fresh.length;
+}
+
+/* 최근 days 일 동안 이 학생·강좌에 얽힌 것(둘 다 안 주면 전부). 새것부터.
+   한 건: { at:알아챈 때, b:견준 앞 자료의 때, x:적을 말, 그리고 갈 곳 하나(없을 수도) u:학번 | c:강좌키 | cls:"2-3" | sl:"2|C" | t:교사,
+           i·o:그 학생이 새로 들어간·빠진 강좌키들 } — 강좌키는 IX.byKey 의 열쇠(ckey)다 */
+function recentChanges({ student = "", course = "" } = {}, days = 14){
+  const since = Date.now() - days * 864e5, c = IX.course.get(course);
+  const k = c && ckey(c.grade, c.slot, c.subject);
+  return LOG.items.filter(e => e.at >= since && (!student || e.u === student)
+    && (!course || (k && (e.c === k || e.i?.includes(k) || e.o?.includes(k)))));
+}
+
+/* 강좌 명단 위에 붙이는 '최근 변동'. 바뀐 것이 없으면 빈 문자열 */
+function changesHTML(courseId, days = 14){
+  const list = recentChanges({ course:courseId }, days);
+  if(!list.length) return "";
+  const c = IX.course.get(courseId), k = ckey(c.grade, c.slot, c.subject);
+  /* 이 강좌 쪽에서 본 말로 바꾼다. 강좌 자체가 바뀐 것은 이미 그 화면이라 눌러 갈 곳이 없다. */
+  const line = e => {
+    const cut = e.x.indexOf(" — "), what = e.x.slice(cut + 3);
+    if(!e.u) return goLine(null, what, e.at);
+    return goLine(e, `${e.x.slice(0, cut)} — ${what.startsWith("슬롯 ")
+      ? `${e.i?.includes(k) ? "들어옴" : "나감"} (${what.replace(/^슬롯 \S+ /, "")})` : what}`, e.at);
+  };
+  return `<div class="chg"><b>최근 변동 ${list.length}건</b>${list.slice(0, 3).map(line).join("")}${
+    list.length > 3 ? `<details><summary>이전 ${list.length - 3}건 더 보기</summary>${list.slice(3).map(line).join("")}</details>` : ""}</div>`;
 }
 
 /* ============ 로컬 캐시 & 비동기 동기화 ============ */
-let loading = false, loaded = false, job = null, lastLoad = 0, cachedAt = 0;
+let loading = false, loaded = false, job = null, lastLoad = 0, cachedAt = 0, cacheFull = false;
 let printing = false, printTimer = null;
+/* 시트를 읽는 방법(read*)을 바꿔 같은 시트가 다른 자료로 읽히게 되면 이 숫자를 올린다.
+   옛 방법으로 읽은 사본과 견주면 바뀌지도 않은 것이 바뀌었다고 적힌다. (이전 판이 남긴 사본에는 v 가 없다) */
+const CACHE_V = 2;
+
+const clockText = ms => new Date(ms).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit", hour12:false });
+const dayText = ms => { const d = new Date(ms); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+const whenText = ms => `${new Date(ms).toDateString() === new Date().toDateString() ? "오늘" : dayText(ms)} ${clockText(ms)}`;
 
 function saveCache(){
-  if(write(CACHE, {
-    at:Date.now(), sheetId:CONFIG.SHEET_ID,
-    s2:RAW.s2, s3:RAW.s3, s3j:RAW.s3j, lesson:RAW.lesson, time:RAW.time, c2:RAW.c2, c3:RAW.c3,
-    src:Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, { rows:v.rows, at:v.at, flags:v.flags }]))
-  })) cachedAt = Date.now();
+  /* flags 는 이전 판(archive)도 읽는 자리라 글자로 두고, 갈래까지 담은 것은 marks 에 둔다 */
+  const at = Date.now(), ok = write(CACHE, {
+    v:CACHE_V, at, sheetId:CONFIG.SHEET_ID, ...RAW,
+    src:Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, { rows:v.rows, at:v.at, flags:v.flags.map(f => f.t), marks:v.flags }]))
+  });
+  if(ok) cachedAt = at;
+  cacheFull = !ok;
 }
 
 function loadCache(){
+  loadLog();
   const c = read(CACHE, null);
   if(!c || !Array.isArray(c.lesson)) return false;
   if(c.sheetId !== CONFIG.SHEET_ID){ try{ localStorage.removeItem(CACHE); }catch{} return false; }
@@ -2227,15 +2663,34 @@ function loadCache(){
       if(!SRC[k]) continue;
       SRC[k].rows = v.rows || 0;
       SRC[k].at = v.at || 0;
-      SRC[k].flags = Array.isArray(v.flags) ? v.flags : [];
+      SRC[k].flags = Array.isArray(v.marks) ? v.marks : Array.isArray(v.flags) ? v.flags.map(t => ({ t:String(t) })) : [];
+      SRC[k].cmp = c.v === CACHE_V && v.at > 0;
     }
     build();
     loaded = M.students.length > 0 || M.lessons.length > 0;
     return loaded;
-  }catch{ return false; }
+  }catch(err){
+    /* 깨진 사본이 남아 있으면 뒤에 받은 시트와 섞인다. 없던 것으로 하고 새로 받는다. */
+    console.warn("기기 사본을 읽지 못해 버립니다", err);
+    for(const k of Object.keys(RAW)) RAW[k] = [];
+    for(const v of Object.values(SRC)) Object.assign(v, { rows:0, at:0, flags:[], cmp:false });
+    try{ localStorage.removeItem(CACHE); }catch{}
+    cachedAt = 0;
+    build();
+    return false;
+  }
 }
 
-async function reload(){
+async function readSheet(sheet){
+  if(sheet.kind === "course") return readCourses(sheet);
+  const table = await fetchTable({ gid:sheet.gid });
+  const res = sheet.kind === "student" ? readStudents(sheet, table)
+    : sheet.kind === "lesson" ? readLessons(table) : readTimes(table);
+  return { ...res, rows:table.rows.length };
+}
+
+/* quiet: 사람이 누른 것이 아니라 때가 되어 저절로 읽는 것. 바뀐 것이 없으면 아무 말도 하지 않는다. */
+async function reload(quiet = false){
   if(job) return job;
   if(printing) return Promise.resolve();
   loading = true;
@@ -2243,47 +2698,114 @@ async function reload(){
   $$('[data-a="reload"]').forEach(b => { b.disabled = true; });
   updateHealthBadge();
 
+  let dirty = !loaded, news = 0;
   job = (async () => {
-    const out = await Promise.allSettled(CONFIG.SHEETS.map(async sheet => {
-      if(sheet.kind === "course") return readCourses(sheet);
-      const table = await fetchTable({ gid:sheet.gid });
-      const res = sheet.kind === "student" ? readStudents(sheet, table)
-        : sheet.kind === "lesson" ? readLessons(table) : readTimes(table);
-      return { ...res, rows:table.rows.length };
-    }));
-
-    const bad = [], stamp = Date.now();
+    const out = await Promise.allSettled(CONFIG.SHEETS.map(readSheet));
+    const bad = [], list = [], held = {}, stamp = Date.now();
+    /* 다른 탭이 더 새로 받아 둔 사본이 있으면 그것과 견준다. 안 그러면 탭마다 같은 것을 또 적는다. */
+    loadLog();
+    const saved = read(CACHE, null);
+    const mate = saved?.v === CACHE_V && saved.sheetId === CONFIG.SHEET_ID ? saved : null;
     let ok = 0;
     out.forEach((r, i) => {
-      const sheet = CONFIG.SHEETS[i], slot = SRC[sheet.key];
-      if(r.status === "fulfilled"){
-        RAW[sheet.key] = r.value.items;
-        slot.rows = r.value.rows ?? r.value.items.length;
-        slot.at = stamp;
-        slot.error = "";
-        slot.flags = r.value.flags;
-        ok++;
-      }else{
-        slot.error = String(r.reason?.message || r.reason || "연결 실패").slice(0, 160);
-        bad.push(sheet.name);
-      }
-    });
-    build();
-    loaded = loaded || ok > 0;
-    if(ok){ lastLoad = Date.now(); saveCache(); }
+      const sheet = CONFIG.SHEETS[i], k = sheet.key, src = SRC[k];
+      let v = r.status === "fulfilled" ? r.value : { error:String(r.reason?.message || r.reason || "연결 실패").slice(0, 160) };
+      /* 머리글만 오고 내용이 없으면 필터로 다 가려졌거나 지우는 중이다. 멀쩡한 자료를 빈 것으로 덮지 않는다. */
+      if(v.items && !v.items.length && RAW[k].length) v = { error:"내용이 한 줄도 오지 않았습니다 (필터나 숨긴 행을 확인해 주세요)" };
+      const hold = LOG.held[k];
+      if(hold) held[k] = hold;
+      if(v.error) bad.push(sheet);
+      src.error = v.error || "";
+      if(!v.items) return;
 
-    if(!ok) warn(cachedAt ? "네트워크에 연결되지 않아 기기에 저장된 사본을 표시합니다." : "시트 자료를 불러오지 못했습니다.");
-    else if(bad.length) warn(`일부 시트 동기화 실패: ${bad.join(", ")}`);
-    else hideWarn();
-  })().finally(() => {
+      const newer = mate && mate.src?.[k]?.at > src.at && Array.isArray(mate[k]);
+      if(newer || src.cmp){
+        const d = diffSheet(sheet, newer ? mate[k] : RAW[k], v.items, hold && stamp - hold.at < HOLD_MS ? hold.rows : []);
+        const b = newer ? mate.src[k].at : src.at;
+        list.push(...d.list.map(e => ({ b, ...e })));
+        if(d.held.length) held[k] = { at:hold?.at || stamp, rows:d.held }; else delete held[k];
+      }
+      if(!src.at || JSON.stringify(RAW[k]) !== JSON.stringify(v.items)) dirty = true;
+      RAW[k] = v.items;
+      src.rows = v.rows ?? v.items.length;
+      src.flags = v.flags;
+      if(!v.error){ src.at = stamp; src.cmp = true; }
+      ok++;
+    });
+    if(dirty) build();
+    loaded = loaded || ok > 0;
+    if(ok){
+      lastLoad = stamp;
+      news = addLog(list, held);
+      saveCache();
+    }
+    notice(bad, ok, quiet);
+  })().catch(err => {
+    console.error(err);
+    warn("자료를 엮다가 문제가 생겼습니다. 새로고침해도 그대로면 관리하는 선생님께 알려 주세요.");
+  }).finally(() => {
     loading = false; job = null;
     $("#reloadIco")?.classList.remove("spin");
     $$('[data-a="reload"]').forEach(b => { b.disabled = false; });
-    draw({ keep:true });
-    if(DET.kind && $("#ddlg").open) fillDetail();
+    updateHealthBadge();
     if($("#hdlg").open) fillHealthModal();
+    if(news) toast(`시트에서 ${news}건이 바뀌었습니다`);
+    else if(!quiet && !CONFIG.SHEETS.some(x => SRC[x.key].error)) toast(dirty ? "새로 읽었습니다" : "바뀐 것이 없습니다");
+    if(dirty) refresh();
   });
   return job;
+}
+
+/* 못 읽은 시트가 있으면 무엇을, 언제 자료로 대신 보여 주는지 화면 맨 위에 적는다 */
+function notice(bad, ok, quiet){
+  if(!bad.length){ hideWarn(); $("#alertText").textContent = ""; return; }
+  const old = Math.min(...bad.map(x => SRC[x.key].at));
+  const now = old ? `${whenText(old)}에 받은 자료를 보여 줍니다.` : "";
+  const t = ok ? `읽지 못한 시트가 있습니다: ${bad.map(x => x.name).join(", ")}. ${now ? `그 시트는 ${now}` : "받아 둔 자료가 없어 그 부분은 비어 보입니다."}`
+    : `${navigator.onLine === false ? "인터넷에 연결되어 있지 않습니다." : `구글 시트를 읽지 못했습니다 (${SRC[bad[0].key].error}).`} ${
+      now || (cachedAt ? `${whenText(cachedAt)}에 받은 자료를 보여 줍니다.` : "연결을 확인한 뒤 다시 시도해 주세요.")}`;
+  /* 닫은 알림을 10분마다 다시 띄우지 않는다 */
+  if(!quiet || $("#alertText").textContent !== t) warn(t);
+}
+
+/* 새 자료를 화면에 옮긴다. 다시 그리면 입력칸이 새것으로 갈리므로, 글자를 치는 중에는(한글 조합 중에는 더더욱)
+   손을 멈출 때까지 기다린다. */
+let composing = false, typedAt = 0, waiting = null;
+document.addEventListener("compositionstart", () => { composing = true; }, true);
+document.addEventListener("compositionend", () => { composing = false; typedAt = Date.now(); }, true);
+document.addEventListener("input", () => { typedAt = Date.now(); }, true);
+
+function refresh(){
+  clearTimeout(waiting);
+  const at = document.activeElement?.tagName;
+  if((composing && (at === "INPUT" || at === "TEXTAREA")) || Date.now() - typedAt < 1200){
+    waiting = setTimeout(refresh, 300);
+    return;
+  }
+  draw({ keep:true });
+  if($("#ddlg").open && DET.kind){
+    const has = id => (DET.kind === "student" ? IX.student : IX.course).has(id);
+    DET.list = DET.list.filter(has);
+    if(has(DET.id)){
+      const y = $("#dbody").scrollTop;
+      fillDetail();
+      $("#dbody").scrollTop = y;
+    }else{
+      toast(`보고 있던 ${DET.kind === "student" ? "학생이 명단" : "강좌가 시트"}에서 빠졌습니다`);
+      $("#ddlg").close();
+    }
+  }
+  /* 미리 보던 종이도 새 자료로. 옛 자료가 그대로 인쇄되면 안 된다. */
+  if($("#pdlg").open && !printing){ buildPaper(); scaleView(); }
+}
+
+addEventListener("online", () => { if(!lastLoad || CONFIG.SHEETS.some(x => SRC[x.key].error)) reload(true); });
+
+/* 인터넷이 끊겨도 열리도록. https 에서만 되고(file:// 은 제외), 안 되더라도 쓰는 데는 지장이 없다.
+   load 를 기다리지 않는다 — 시트 요청 하나가 답 없이 매달리면 load 가 영영 오지 않는다. */
+if(location.protocol === "https:" || (location.protocol === "http:" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  const no = err => console.warn("오프라인 준비를 하지 못했습니다", err);
+  try{ navigator.serviceWorker?.register("sw.js", { updateViaCache:"none" }).catch(no); }catch(err){ no(err); }
 }
 
 /* ============ 초성 지원 검색 및 하이라이트 ============ */
@@ -2781,6 +3303,7 @@ function drawRoster(){
       <div class="metric-card">수강 인원 <b>${c.count}명</b></div>
     </div>
     ${spread ? `<div class="chips" style="margin-bottom:12px"><b>반별 구성</b>${spread}</div>` : ""}
+    ${changesHTML(c.id)}
     <div class="rt-wrap"><table>
       <thead><tr><th class="c-1">연번</th><th class="c-2">학번</th><th class="c-3">이름</th>
         ${hd.map((v, i) => `<th class="hd"><input type="text" data-h="${i}" value="${esc(v)}"
@@ -2865,64 +3388,133 @@ function drawFree(){
 /* ============ 상태 배지 & 점검 센터 업데이트 ============ */
 function updateHealthBadge(){
   const btn = $("#healthBtn"), txt = $("#healthText");
-  const list = CONFIG.SHEETS.map(x => SRC[x.key]);
-  const errs = list.filter(v => v.error).length;
-  const flagsCount = list.reduce((a, v) => a + v.flags.length, 0) + CROSS.length;
+  const errs = CONFIG.SHEETS.filter(x => SRC[x.key].error).length;
+  const fix = issueList().filter(x => x.level === "fix" && x.kind !== "load").length;
+  const news = LOG.items.filter(e => e.at > LOG.seen).length;
 
   btn.classList.remove("is-loading", "is-warn");
   if(loading){
     btn.classList.add("is-loading");
-    txt.textContent = "시트 동기화 중…";
-  }else if(errs || flagsCount){
+    txt.textContent = !lastLoad && cachedAt ? `읽는 중 · ${whenText(cachedAt)} 자료` : "시트 읽는 중…";
+  }else if(errs === CONFIG.SHEETS.length){
     btn.classList.add("is-warn");
-    txt.textContent = errs ? `연결 오류 ${errs}건` : `점검 필요 ${flagsCount}건`;
-  }else{
-    const hhmm = lastLoad ? new Date(lastLoad).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit", hour12:false }) : "저장본";
-    txt.textContent = `정상 · ${hhmm}`;
-  }
+    txt.textContent = cachedAt ? `연결 안 됨 · ${whenText(cachedAt)} 자료` : "연결 안 됨";
+  }else if(errs){
+    btn.classList.add("is-warn");
+    txt.textContent = `못 읽은 시트 ${errs}개`;
+  }else if(fix){
+    btn.classList.add("is-warn");
+    txt.textContent = `점검 필요 ${fix}건`;
+  }else txt.textContent = `정상 · ${lastLoad ? clockText(lastLoad) : "저장본"}`;
+
+  /* 아직 안 본 바뀐 내역. 숫자는 CSS 가 단추 끝에 붙인다. */
+  if(news) btn.dataset.news = news > 99 ? "99+" : news; else delete btn.dataset.news;
+  btn.title = [lastLoad ? `${clockText(lastLoad)}에 시트를 확인했습니다` : "", errs ? `못 읽은 시트 ${errs}개` : "",
+    fix ? `시트에서 고칠 곳 ${fix}건` : "", news ? `새로 바뀐 내역 ${news}건` : "", "눌러서 자세히 보기"].filter(Boolean).join(" · ");
 
   $("#footStat").textContent = loaded
-    ? `학생 ${M.students.length.toLocaleString()}명 · 개설 강좌 ${M.courses.length}개 · 주간 수업행 ${M.lessons.length.toLocaleString()}건 로드됨`
-    : "데이터를 불러오는 중입니다…";
+    ? `학생 ${M.students.length.toLocaleString()}명 · 강좌 ${M.courses.length}개 · 시간표 ${M.lessons.length.toLocaleString()}줄`
+    : "자료를 불러오는 중입니다…";
 }
+
+/* 점검·바뀐 내역 한 줄이 가리키는 학생·강좌·교사·장소·학급. 이미 시트에서 사라진 것이면 빈 문자열(누를 수 없는 줄) */
+function goAttr(g){
+  if(g?.u) return IX.student.has(g.u) ? `data-u="${esc(g.u)}"` : "";
+  if(g?.c){ const c = IX.course.get(g.c) || IX.byKey.get(g.c); return c ? `data-c="${esc(c.id)}"` : ""; }
+  if(g?.t) return IX.teachers.includes(g.t) ? `data-t="${esc(g.t)}"` : "";
+  if(g?.rm) return IX.rooms.includes(g.rm) ? `data-rm="${esc(g.rm)}"` : "";
+  if(g?.sl) return `data-sl="${esc(g.sl)}"`;
+  return g?.cls ? `data-cls="${esc(g.cls)}"` : "";
+}
+const goLine = (go, text, at = 0) => {
+  const a = goAttr(go), inner = `${at ? `<time>${dayText(at)}</time>` : ""}<span>${esc(text)}</span>`;
+  return a ? `<button type="button" class="go-line" ${a}>${inner}</button>` : `<div class="go-line">${inner}</div>`;
+};
+/* 바뀐 내역 한 건을 날짜와 함께. 다른 화면(첫 화면 등)에서 쓴다 */
+const changeItem = e => goLine(e, e.x, e.at);
+
+/* 점검 목록을 갈래별로. KINDS 에 적힌 순서대로, 빈 갈래는 뺀다 */
+const issueGroups = level => {
+  const all = issueList();
+  return Object.entries(KINDS).filter(([, v]) => v[0] === level)
+    .map(([kind, [, title, how]]) => ({ kind, title, how, list:all.filter(x => x.kind === kind) })).filter(g => g.list.length);
+};
+const countOf = groups => groups.reduce((a, g) => a + g.list.length, 0);
+
+/* 시트를 고치는 사람에게 그대로 보낼 수 있는 글 */
+function issueText(){
+  const part = (head, groups) => groups.length ? [`\n[${head} ${countOf(groups)}건]`, ...groups.flatMap(g =>
+    [`\n■ ${g.title} (${g.list.length}건)`, ...(g.how ? [`  → ${g.how}`] : []), ...g.list.map(x => `- ${x.text}`)])] : [];
+  const fix = issueGroups("fix"), note = issueGroups("note");
+  return [`선택과목 시트 점검 — ${lastLoad || cachedAt ? `${whenText(lastLoad || cachedAt).replace("오늘", dayText(Date.now()))} 자료` : "자료 없음"}`,
+    ...(fix.length || note.length ? [] : ["고칠 곳이 없습니다."]),
+    ...part("고칠 곳", fix), ...part("알아 둘 것", note)].join("\n");
+}
+
+const hFold = new Map();   /* 창에서 사람이 펴거나 접은 묶음. 새 자료로 다시 그려도 그대로 둔다 */
+let hSeen = null;          /* 창을 연 순간까지 본 시각. 그 뒤의 것에 '새로' 표시를 한다 */
 
 function fillHealthModal(){
-  const list = CONFIG.SHEETS.map(x => SRC[x.key]);
-  const flags = list.flatMap(v => v.flags.map(t => `[${v.name}] ${t}`));
-  const hhmm = ms => new Date(ms).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit", hour12:false });
+  const fold = (key, open, sum, body, cls = "") => `<details class="iss${cls}" data-fold="${key}"${(hFold.get(key) ?? open) ? " open" : ""}>
+    <summary>${sum}</summary>${body}</details>`;
+  const groupsHTML = (groups, isFix) => groups.map(g => fold(g.kind, isFix && g.list.length <= 6,
+    `<span>${esc(g.title)}</span><b>${g.list.length}건</b>`,
+    `${g.how ? `<p>${esc(g.how)}</p>` : ""}<ul>${g.list.map(x => `<li>${goLine(x.go, x.text)}</li>`).join("")}</ul>`, isFix ? " is-fix" : "")).join("");
+  const head = (title, n, cls = "") => `<h3><span>${title}</span>${n ? `<b${cls}>${n}건</b>` : ""}</h3>`;
+  const fix = issueGroups("fix"), note = issueGroups("note");
 
-  $("#hbody").innerHTML = `
-    <h3>연결된 구글 시트 (${CONFIG.SHEETS.length}개 읽기 전용)</h3>
-    <div class="src-grid">${list.map(v => `
-      <div class="src-card${v.error ? " is-err" : ""}">
-        <div class="src-card-top">
-          <span>${esc(v.name)}</span>
-          <a href="${sheetLink(v.gid)}" target="_blank" rel="noopener">원본 시트 ↗</a>
-        </div>
-        <div class="src-card-meta">${
-          v.error ? `오류: ${esc(v.error)}`
-          : v.at ? `${v.rows.toLocaleString()}행 수신 · ${hhmm(v.at)}` : "대기 중"
-        }</div>
-      </div>`).join("")}
-    </div>
-    ${flags.length ? `<div class="issue-box">
-      <b>읽지 못했거나 제외된 행 (${flags.length}건) — 원본 시트 수정 후 새로고침하세요</b>
-      <ul>${flags.slice(0, 50).map(t => `<li>${esc(t)}</li>`).join("")}
-      ${flags.length > 50 ? `<li>… 외 ${flags.length - 50}건</li>` : ""}</ul>
-    </div>` : ""}
-    ${CROSS.length ? `<div class="issue-box">
-      <b>시트 간 정합성 및 시간표 중복 점검 (${CROSS.length}건)</b>
-      <ul>${CROSS.slice(0, 60).map(t => `<li>${esc(t)}</li>`).join("")}
-      ${CROSS.length > 60 ? `<li>… 외 ${CROSS.length - 60}건</li>` : ""}</ul>
-    </div>` : ""}
-    ${!flags.length && !CROSS.length && loaded ? `<p style="margin-top:14px;padding:12px;border-radius:8px;background:var(--ok-soft);color:var(--ok-ink);font-size:var(--f-sm);font-weight:600">✓ 모든 시트의 인원 합계와 시간표 정합성이 완벽하게 일치합니다.</p>` : ""}
-  `;
+  if(hSeen == null) hSeen = LOG.seen;
+  const times = new Map();
+  for(const e of LOG.items) times.set(e.at, [...(times.get(e.at) || []), e]);
+  const logHTML = [...times].map(([at, list], i) => {
+    const b = Math.min(...list.map(e => e.b || at));
+    return fold(`log${at}`, i < 3 || at > hSeen,
+      `<span>${esc(whenText(at))} 확인${at > hSeen ? ' <em>새로</em>' : ""}${at - b > 2 * CONFIG.POLL_MS ? ` <small>${esc(whenText(b))} 이후 바뀐 것</small>` : ""}</span><b>${list.length}건</b>`,
+      `<ul>${list.map(e => `<li>${goLine(e, e.x)}</li>`).join("")}</ul>`);
+  }).join("");
 
-  $("#cacheInfo").textContent = cachedAt
-    ? `오프라인 대비 기기 사본 보관 중 (${new Date(cachedAt).toLocaleString("ko-KR", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false })})`
-    : "기기에 저장된 오프라인 사본이 없습니다.";
-  $("#clearBtn").disabled = !cachedAt;
+  const body = $("#hbody"), y = body.scrollTop;
+  body.innerHTML = `
+    ${head("시트에서 고칠 곳", countOf(fix), ' class="is-fix"')}
+    ${groupsHTML(fix, true) || `<p class="iss-none">${loaded ? "고칠 곳이 없습니다. 학생수와 시간표가 시트끼리 맞습니다." : "아직 자료를 받지 못했습니다."}</p>`}
+    ${head("바뀐 내역", LOG.items.length)}
+    ${logHTML ? `${logHTML}<p class="iss-note">시각은 시트를 고친 때가 아니라 이 기기가 확인한 때입니다.</p>`
+      : '<p class="iss-none">아직 없습니다. 시트가 바뀌면 여기에 적힙니다.</p>'}
+    ${note.length ? head("알아 둘 것", countOf(note)) + groupsHTML(note, false) : ""}
+    ${head("읽어 온 시트")}
+    ${CONFIG.SHEETS.map(x => { const v = SRC[x.key]; return `<div class="src-row"><b>${esc(x.name)}</b>
+      <span>${v.at ? `${v.rows.toLocaleString()}행 · ${esc(whenText(v.at))}` : loading ? "읽는 중" : "받은 자료 없음"}</span>
+      <a href="${sheetLink(x.gid)}" target="_blank" rel="noopener" title="구글 시트의 '${esc(x.tab)}' 탭">시트 열기</a>
+      ${v.error ? `<em>${esc(v.error)}</em>` : ""}</div>`; }).join("")}
+    <div class="src-foot"><p>${cacheFull ? "이 기기의 저장 공간이 모자라 사본을 새로 두지 못했습니다."
+      : cachedAt ? `인터넷이 끊겨도 볼 수 있게 이 기기에 사본을 둡니다 (${esc(whenText(cachedAt))}).` : "이 기기에 둔 사본이 없습니다."}</p>
+      <button class="btn btn-sm" data-a="clear" type="button"${cachedAt || LOG.items.length ? "" : " disabled"}>기기 사본 비우기</button></div>`;
+  body.scrollTop = y;
+
+  if(LOG.items.some(e => e.at > LOG.seen)){ LOG.seen = LOG.items[0].at; saveLog(); updateHealthBadge(); }
 }
+
+/* 줄을 누르면 학생·강좌는 이 창 위에 겹쳐 열려, 닫으면 목록으로 돌아온다. 화면을 옮기는 것이면 이 창부터 닫는다. */
+document.addEventListener("click", ev => {
+  if($("#hdlg").open && ev.target.closest('[data-t],[data-rm],[data-cls],[data-sl],[data-cmd-idx],[data-a="d-roster"]')) $("#hdlg").close();
+}, true);
+$("#hbody").addEventListener("toggle", ev => { if(ev.target.dataset.fold) hFold.set(ev.target.dataset.fold, ev.target.open); }, true);
+$("#hdlg").addEventListener("close", () => { hSeen = null; hFold.clear(); });
+$("#hCopy").addEventListener("click", async () => {
+  const btn = $("#hCopy"), text = issueText();
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }
+  catch{
+    const ta = Object.assign(document.createElement("textarea"), { value:text });
+    $("#hdlg").appendChild(ta); ta.select();
+    try{ ok = document.execCommand("copy"); }catch{}
+    ta.remove();
+  }
+  /* 토스트는 창 뒤에 가려지므로 단추에 바로 적는다 */
+  btn.textContent = ok ? "복사했습니다" : "복사하지 못했습니다";
+  clearTimeout(btn.t);
+  btn.t = setTimeout(() => { btn.textContent = "점검 내역 복사"; }, 1800);
+});
 
 /* ============ 전체 화면 갱신 ============ */
 function draw({ keep = false } = {}){
@@ -3172,6 +3764,7 @@ function fillDetail(){
           <span class="num" style="font-weight:700">${n}명</span>
         </div>`).join("")}
       </div>` : ""}
+    ${changesHTML(c.id)}
     <h3>수강생 명단 (${c.count}명)</h3>
     ${c.roster.length ? `<div class="card"><table>
       <thead><tr><th style="width:46px">연번</th><th class="c-id">학번</th><th class="c-n">이름</th><th class="c-n">학급</th></tr></thead>
@@ -3682,7 +4275,7 @@ document.addEventListener("click", ev => {
       break;
     case "clear":
       try{ localStorage.removeItem(CACHE); }catch{}
-      cachedAt = 0;
+      cachedAt = 0; clearLog();
       fillHealthModal();
       toast("기기에 보관하던 오프라인 사본을 비웠습니다");
       break;
@@ -3864,9 +4457,9 @@ addEventListener("resize", () => {
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if(S.theme === "system") applyPrefs(); });
 document.addEventListener("visibilitychange", () => {
-  if(!document.hidden && Date.now() - lastLoad > CONFIG.POLL_MS) reload();
+  if(!document.hidden && Date.now() - lastLoad > CONFIG.POLL_MS) reload(true);
 });
-setInterval(() => { if(!document.hidden && !printing) reload(); }, CONFIG.POLL_MS);
+setInterval(() => { if(!document.hidden && !printing) reload(true); }, CONFIG.POLL_MS);
 
 /* ============ 앱 부트스트랩 ============ */
 loadPrefs();
@@ -3875,7 +4468,7 @@ applyPrefs();
 loadCache();
 loading = true;
 draw();
-reload();
+reload(true);
 </script>
 </body>
 </html>
