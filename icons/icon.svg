@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="선택과목">
+  <rect width="64" height="64" rx="12" fill="#23493D"/>
+  <g>
+    <path fill="#FFFFFF" d="M14 10h36v25c0 9.5-7.5 15.5-18 20C21.5 50.5 14 44.5 14 35z"/>
+    <path fill="#23493D" d="M14 20h36v2H14zM14 30h36v2H14zM14 40h36v2H14zM24 22h2v32h-2zM38 22h2v32h-2z"/>
+  </g>
+</svg>
