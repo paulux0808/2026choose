@@ -1007,6 +1007,77 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
+/* ---- 수강표(슬롯 표) ---- */
+/* 가로로 밀리는 상자 안에서는 머리줄이 화면에 붙지 못한다. 머리줄을 밖에 따로 세워 화면에 붙이고,
+   좌우 위치만 본문과 맞춘다(syncMx). 본문의 머리줄은 화면 낭독기와 인쇄용으로만 남긴다. */
+.mx { --mx-id: calc(68px * var(--fs)); --mx-n: calc(82px * var(--fs)); --mx-b: 0px; }
+.mx.has-ban { --mx-b: calc(48px * var(--fs)); }
+.mx-head { position: sticky; top: var(--top-h, 0px); z-index: 6; overflow-x: auto; scrollbar-width: thin; background: var(--bg-subtle); }
+.mx-body { overflow-x: auto; scrollbar-width: none; scroll-padding-left: calc(var(--mx-id) + var(--mx-n) + var(--mx-b) + 8px); }
+.mx-body::-webkit-scrollbar { display: none; }
+.mx table { min-width: calc(var(--mx-id) + var(--mx-n) + var(--mx-b) + var(--n) * 74px * var(--fs)); }
+.mx col.k-id { width: var(--mx-id); }
+.mx col.k-n { width: var(--mx-n); }
+.mx col.k-b { width: var(--mx-b); }
+.mx th { padding: 8px 6px; }
+.mx td { padding: 0 5px; height: calc(33px * var(--fs)); white-space: nowrap; }
+.mx .k-s { border-left: 1px solid var(--line-1); overflow: hidden; }
+.mx th.k-s { text-align: center; }
+.mx .k-id, .mx .k-n, .mx .k-b { position: sticky; z-index: 2; background: var(--bg-surface); }
+.mx .k-id { left: 0; padding-left: 12px; }
+.mx .k-n { left: var(--mx-id); }
+.mx .k-b { left: calc(var(--mx-id) + var(--mx-n)); }
+.mx th.k-id, .mx th.k-n, .mx th.k-b { background: var(--bg-subtle); }
+.mx .row-hit:hover td { background: var(--bg-hover); }
+.mx-body thead th { height: 0; padding-top: 0; padding-bottom: 0; border-bottom: 0; line-height: 0; font-size: 0; }
+.mx-c { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; text-align: left; font-size: var(--f-xs); line-height: 1.7; border-radius: 3px; }
+.mx-c:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.mx-c small { margin-right: 3px; font-size: var(--f-2xs); font-weight: 800; color: hsl(var(--dh, 212) calc(var(--ds, 10%) + var(--slot-fg-s)) var(--slot-fg-l)); }
+.mx-no { display: block; text-align: center; color: var(--ink-4); opacity: 0.6; }
+.st .k-n { font-weight: 700; }
+.st-cs { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.st-cs > span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 슬롯별 이동 현황 */
+.mv { margin-top: 12px; }
+.mv > summary { padding: 9px 14px; font-size: var(--f-sm); font-weight: 700; cursor: pointer; }
+.mv > summary:hover { background: var(--bg-hover); }
+.mv > summary span { margin-left: 6px; font-size: var(--f-xs); font-weight: 500; color: var(--ink-3); }
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: 14px 22px; padding: 12px 14px 14px; border-top: 1px solid var(--line-1); }
+.mv-grid h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: var(--f-2xs); font-weight: 600; color: var(--ink-3); }
+.mv-grid li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 2px 0; font-size: var(--f-sm); }
+.mv-grid li > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-grid li button:first-child { text-align: left; font-weight: 600; }
+.mv-grid li span { max-width: 9em; font-size: var(--f-xs); color: var(--ink-3); }
+.mv-grid li b { min-width: 2.6em; text-align: right; }
+
+@media (max-width: 720px) {
+  /* 휴대폰: 첫 줄에 이름·학번·반, 그 아래 과목 칩 */
+  .mx-head { display: none; }
+  .mx-body { overflow: visible; }
+  .mx table { min-width: 0; }
+  .card .st tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 9px 12px 10px; }
+  .card .st tbody tr::before { content: ""; order: 1; flex-basis: 100%; height: 0; }
+  .card .st tbody td { position: static; height: auto; padding: 0; border: 0; background: none; overflow: visible; }
+  .card .st .k-n { order: -1; font-size: var(--f-md); }
+  .card .st .k-id, .card .st .k-b { font-size: var(--f-xs); color: var(--ink-3); }
+  .card .st .k-s, .card .st .k-cs { order: 2; }
+  .card .st .k-cs { flex-basis: 100%; }
+  .card .st .k-s { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+  .card .st .k-s.is-no { display: none; }
+  .card .st .k-s::before {
+    content: attr(data-s);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: var(--f-2xs);
+    font-weight: 800;
+    background: hsl(var(--dh, 212) calc(var(--ds, 10%) + var(--slot-bg-s)) var(--slot-bg-l));
+    color: hsl(var(--dh, 212) calc(var(--ds, 10%) + var(--slot-fg-s)) var(--slot-fg-l));
+  }
+  .card .st .mx-c { width: auto; font-size: var(--f-sm); }
+  .card .st .mx-c small { display: none; }
+}
+
 /* ---- 다이얼로그 & 슬라이드 인스펙터 드로어 ---- */
 dialog {
   padding: 0;
@@ -1281,8 +1352,27 @@ kbd {
   cursor: pointer;
 }
 .chk input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); flex: none; }
+@media (max-width: 960px) {
+  .pset-wrap { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .pset-group { padding: 8px 12px; gap: 2px; }
+}
+.chk span { margin-left: auto; font-size: var(--f-xs); color: var(--ink-3); }
+.chk input:disabled { opacity: 0.4; }
+.chk:has(input:disabled) { color: var(--ink-4); cursor: not-allowed; }
 .fit { font-size: var(--f-sm); color: var(--ink-2); flex: 1; font-weight: 600; }
 .fit.tight { color: var(--warn-ink); }
+.pbar { width: 130px; height: 8px; accent-color: var(--accent); }
+.pnav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: var(--f-sm); color: var(--ink-2); }
+.pnav b { min-width: 64px; text-align: center; color: var(--ink-1); }
+.pnav span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%; }
+
+/* 종이 한 장. 크기가 정해져 있으니 contain 으로 바깥과 끊는다 — 글자 크기를 맞추느라
+   수십 번 재는 동안 화면 전체가 다시 짜이지 않고, 인쇄할 때도 한 장이 두 쪽으로 쪼개지지 않는다. */
+.sheet { position: relative; overflow: hidden; background: #fff; contain: strict; }
+.sheet .quad { position: absolute; }
+.sheet.is-quad::before, .sheet.is-quad::after { content: ""; position: absolute; border: 0 dashed #bbb; }
+.sheet.is-quad::before { left: 50%; top: 0; bottom: 0; border-left-width: 0.5pt; }
+.sheet.is-quad::after { top: 50%; left: 0; right: 0; border-top-width: 0.5pt; }
 
 /* 실제 인쇄 종이(A4) 스타일 — 다크모드 무관 항상 화이트/블랙 고정 */
 .paper {
@@ -1295,6 +1385,7 @@ kbd {
   font-family: var(--sans);
   font-size: var(--pf, 10pt);
   line-height: 1.24;
+  padding: 0 0.3mm; /* 표 바깥 줄이 종이 끝에서 반쯤 잘리지 않게 */
 }
 .paper h1 { font-size: 1.48em; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.5mm; text-align: center; }
 .paper .ps { text-align: center; font-size: 0.9em; margin: 0 0 2.2mm; color: #333; }
@@ -1309,11 +1400,16 @@ kbd {
   background: none;
   text-align: center;
   color: #111;
+  font-size: 1em; /* 화면 표의 글자 크기(px)가 종이까지 따라오면 크기 맞추기가 듣지 않는다 */
 }
 .paper th { background: #EDEDED; font-weight: 700; font-size: 0.9em; }
 .paper td.l { text-align: left; }
 .paper tbody tr { height: var(--pr, auto); }
 .paper .pn { color: #888; }
+.paper tr.g > td { border-top: 2px solid #111; } /* 브라우저가 선 굵기를 px 단위로 자르므로 2px 아래로는 굵어지지 않는다 */
+.paper h1 small { font-size: 0.72em; font-weight: 600; }
+.paper th small { display: block; font-size: 0.8em; font-weight: 500; color: #444; }
+.paper.mxp td.l { font-size: 0.94em; letter-spacing: -0.03em; word-break: keep-all; padding-left: 2px; padding-right: 2px; }
 .paper .pf { margin-top: 1.6mm; display: flex; justify-content: space-between; font-size: 0.74em; color: #555; }
 .ptt {
   display: grid;
@@ -1322,13 +1418,19 @@ kbd {
   grid-auto-columns: minmax(0, 1fr);
   border: 0.5pt solid #555;
   border-width: 0.5pt 0 0 0.5pt;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .ptt > div { border: 0.5pt solid #555; border-width: 0 0.5pt 0.5pt 0; padding: 0.8mm 1mm; overflow: hidden; }
 .ptt .h { background: #EDEDED; text-align: center; font-weight: 700; font-size: 0.9em; }
 .ptt .p { background: #F6F6F6; text-align: center; font-weight: 700; font-size: 0.86em; display: flex; align-items: center; justify-content: center; }
-.ptt .c { min-height: var(--pr, 14mm); }
+.ptt .c { min-height: var(--pr, 0); }
 .ptt .c b { display: block; font-weight: 700; }
 .ptt .c i { display: block; font-style: normal; font-size: 0.83em; color: #333; }
+/* 그라데이션 빗금은 인쇄에서 거칠게 깨진다. 선으로 된 무늬를 깐다. */
+.ptt .c.off { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 2 2-2M0 8 8 0M6 10 10 6' stroke='%23BBB' stroke-width='.8'/%3E%3C/svg%3E") padding-box; }
+.ptt .c.gap { display: flex; align-items: center; justify-content: center; }
+.ptt .c.gap i { color: #777; }
 .pe { display: block; }
 .pe + .pe { margin-top: 0.6mm; padding-top: 0.6mm; border-top: 0.4pt dotted #aaa; }
 
@@ -1450,15 +1552,37 @@ kbd {
 }
 
 /* ---- 인쇄 격리 ---- */
+/* #bench 는 한 장씩 재는 자리, #deck 은 실제로 찍을 장을 쌓아 두는 자리다. #deck 은 화면에서는 아예 그리지 않으므로
+   인쇄가 끝난 뒤 언제 치우든 화면에는 아무 일도 없다. */
 #proot { position: absolute; left: -100000px; top: 0; visibility: hidden; pointer-events: none; }
+#deck { display: none; }
 @media print {
-  html, body { background: #fff !important; margin: 0 !important; height: auto !important; }
+  /* 어두운 테마여도 종이는 흰 바탕에 검은 글자 */
+  :root[data-theme] {
+    color-scheme: light;
+    --bg-canvas: #fff; --bg-surface: #fff; --bg-subtle: #F6F6F6; --bg-muted: #EDEDED; --bg-hover: #fff;
+    --ink-1: #111; --ink-2: #333; --ink-3: #555; --ink-4: #777; --line-1: #CCC; --line-2: #999;
+    --slot-bg-s: 5%; --slot-bg-l: 94%; --slot-card-s: 0%; --slot-card-l: 97%;
+    --slot-fg-s: 20%; --slot-fg-l: 28%; --slot-bd-s: 12%; --slot-bd-l: 52%;
+  }
+  html, body { background: #fff !important; margin: 0 !important; height: auto !important; min-height: 0 !important; }
   body.pr > *:not(#proot) { display: none !important; }
   body.pr #proot { position: static; visibility: visible; }
-  body.pr #proot .stage { transform: none !important; box-shadow: none; overflow: hidden; }
+  body.pr #bench { display: none; }
+  body.pr #deck { display: block; }
+  #deck .sheet { break-after: page; break-inside: avoid; }
+  #deck .sheet:last-child { break-after: auto; }
   .paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body:not(.pr) .top, body:not(.pr) .banner-wrap, body:not(.pr) .toast, body:not(.pr) .foot-bar, dialog { display: none !important; }
   body:not(.pr) main { padding: 0; max-width: none; }
+  /* 학생 화면을 그대로 찍을 때 — 슬롯 표를 종이 폭에 맞추고, 숨겨 둔 머리줄을 쪽마다 되풀이한다 */
+  .mx-head { display: none; }
+  .mx { overflow: visible; border-radius: 0; }
+  .mx table { min-width: 0; }
+  .mx-body { overflow: visible; }
+  .mx-body thead th { height: auto; padding: 4px 3px; font-size: 8pt; line-height: 1.3; border-bottom: 1px solid #999; }
+  .mx td { height: auto; padding: 2px 3px; position: static !important; }
+  .mx .mx-c { font-size: 7.5pt; line-height: 1.25; white-space: normal; word-break: keep-all; }
   tr { break-inside: avoid; }
 }
 </style>
@@ -1559,19 +1683,29 @@ kbd {
 <!-- 인쇄 스튜디오 모달 -->
 <dialog id="pdlg" class="modal-center" aria-labelledby="ptitle">
   <div class="dh">
-    <h2 id="ptitle">A4 원페이지 인쇄 스튜디오</h2>
+    <h2 id="ptitle">인쇄 미리보기</h2>
     <button class="btn btn-icon btn-sm btn-ghost" data-a="close" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="db">
     <div class="plan">
-      <div class="view-desk" id="pview"></div>
+      <div>
+        <div class="view-desk" id="pview"><div class="stage" id="stage"></div></div>
+        <div class="pnav" id="pnav" hidden>
+          <button class="btn btn-sm btn-icon" data-pg="-1" type="button" title="이전 장 (←)" aria-label="이전 장">‹</button>
+          <b id="pno"></b>
+          <button class="btn btn-sm btn-icon" data-pg="1" type="button" title="다음 장 (→)" aria-label="다음 장">›</button>
+          <span id="pnm"></span>
+        </div>
+      </div>
       <div class="pset" id="pset"></div>
     </div>
   </div>
   <div class="df">
-    <p class="fit" id="fit"></p>
-    <button class="btn" data-a="close" type="button">취소</button>
-    <button class="btn btn-primary" data-a="print" type="button">인쇄하기</button>
+    <p class="fit" id="fit" role="status"></p>
+    <progress class="pbar" id="pbar" hidden></progress>
+    <button class="btn" id="pstop" type="button" hidden>멈추기</button>
+    <button class="btn" data-a="close" id="pcancel" type="button">취소</button>
+    <button class="btn btn-primary" data-a="print" id="pgo" type="button">인쇄</button>
   </div>
 </dialog>
 
@@ -1610,7 +1744,7 @@ kbd {
   <div class="df"><span class="grow"></span><button class="btn btn-primary" data-a="close" type="button">닫기</button></div>
 </dialog>
 
-<div id="proot" aria-hidden="true"><div class="stage" id="stage"></div></div>
+<div id="proot" aria-hidden="true"><div id="bench"></div><div id="deck"></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -1745,11 +1879,18 @@ const mergeable = list => list.length > 1 && list.every(e => !e.slot && e.bans.l
   && list.every(e => nSubj(e.subject) === nSubj(list[0].subject));
 
 /* CSV 내보내기 헬퍼 (엑셀 한글 호환 UTF-8 BOM) */
+/* '=' '+' '-' '@' 로 시작하는 칸은 엑셀이 수식으로 읽는다. 앞에 작은따옴표를 붙여 글자로 둔다. */
+function csvCell(v){
+  let s = String(v ?? "");
+  if(/^[=+\-@＝＋－＠\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+/* 과목 이름에 든 '/' 같은 글자는 파일 이름에 쓸 수 없다 */
+const safeName = v => String(v).replace(/[\\\/:*?"<>|\u0000-\u001f]+/g, "_").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 120);
+
 function downloadCSV(filename, rows){
-  const csv = "\uFEFF" + rows.map(r => r.map(v => {
-    const s = String(v ?? "").replace(/"/g, '""');
-    return /[",\n\r]/.test(s) ? `"${s}"` : s;
-  }).join(",")).join("\r\n");
+  filename = safeName(filename);
+  const csv = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n");
   const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1773,7 +1914,7 @@ const S = {
   free:"", pick:[],              /* 빈 시간 — 고른 칸('월|3'), 함께 볼 교사들 */
   cols:10, head:"date",
   show:{ teacher:true, room:true },
-  print:{ teacher:true, room:true, count:true }
+  print:{ teacher:true, room:true, count:true, ban:false, note:false, group:false }
 };
 let heads = [];
 
@@ -2382,6 +2523,7 @@ function drawTools(){
     out.push(`<div class="seg">${[0, 2, 3].map(g =>
       `<button type="button" data-g0="${g}" aria-pressed="${(S.grade0 || 0) === g}">${g ? `${g}학년` : "전체 학년"}</button>`).join("")}</div>`);
     out.push('<span class="grow"></span>');
+    if(S.grade0) out.push(`<button class="btn btn-sm hide-s" data-a="csv-matrix" type="button"${loaded ? "" : " disabled"}>수강표 CSV</button>`);
     out.push(`<button class="btn btn-sm" data-a="csv-students" type="button"${loaded ? "" : " disabled"}>CSV 내보내기</button>`);
   }
   else if(v === "course"){
@@ -2404,7 +2546,8 @@ function drawTools(){
     }
     out.push('<span class="grow"></span>');
     out.push(`<div class="opts hide-s">${optBtn("교사", "show", "teacher")}${optBtn("장소", "show", "room")}</div>`);
-    out.push(`<button class="btn btn-sm btn-primary" data-a="open-print" type="button"${loaded ? "" : " disabled"}>시간표 인쇄</button>`);
+    if(studentsOf(S.cg, S.ban).length) out.push('<button class="btn btn-sm hide-s" data-a="csv-matrix" type="button">수강표 CSV</button>');
+    out.push(`<button class="btn btn-sm btn-primary" data-a="open-print" type="button"${loaded ? "" : " disabled"}>인쇄</button>`);
   }
   else if(v === "teacher"){
     out.push(`<div class="mobile-picker"><select class="fld" id="tsel"><option value="">— 교사 선택 —</option>${IX.teachers.map(t =>
@@ -2531,6 +2674,57 @@ function mergedCell(list){
 
 /* ============ 6대 메인 화면 렌더링 ============ */
 
+/* 수강표 — 학년이 여는 슬롯(첫 글자)마다 한 열. 세로로 훑으면 그 시간에 누가 무엇을 듣는지 보인다.
+   한 슬롯에 두 과목이면 둘 다 적고, W2 처럼 갈라진 슬롯은 칸 안에 밝힌다. */
+const slotCols = g => uniq(M.courses.filter(c => c.grade === g).map(c => c.slot.charAt(0))).filter(Boolean).sort();
+const inSlot = (s, L) => s.courses.filter(c => c.slot.charAt(0) === L);
+const courseTip = c => `[${c.slot}] ${c.subject} · ${c.teacher || "미정"} · ${c.room || "미정"}`;
+const nameBtn = s => `<button type="button" class="row-btn" data-u="${esc(s.id)}">${hl(s.name)}</button>`;
+
+function slotMatrix(rows, g, withBan = false){
+  const cols = slotCols(g);
+  const group = `<colgroup><col class="k-id"><col class="k-n">${withBan ? '<col class="k-b">' : ""}${cols.map(() => "<col>").join("")}</colgroup>`;
+  const head = tag => `<thead><tr><th class="k-id">학번</th><th class="k-n">이름</th>${withBan ? '<th class="k-b">반</th>' : ""}${
+    cols.map(L => `<th class="k-s">${tag(L)}</th>`).join("")}</tr></thead>`;
+  const body = rows.map(s => `<tr class="row-hit" data-u="${esc(s.id)}">
+    <td class="k-id">${hl(s.id)}</td><td class="k-n">${nameBtn(s)}</td>${withBan
+      ? `<td class="k-b">${s.ban ? `<button type="button" class="inline-link" data-cls="${s.grade}-${s.ban}">${s.ban}반</button>` : '<span class="muted">미정</span>'}</td>` : ""}${
+    cols.map(L => {
+      const list = inSlot(s, L);
+      if(!list.length) return '<td class="k-s is-no"><span class="mx-no" title="이 슬롯에 신청한 과목이 없습니다">—</span></td>';
+      return `<td class="k-s" style="${tone(L)}" data-s="${esc(uniq(list.map(c => c.slot)).join("·"))}">${list.map(c =>
+        `<button type="button" class="mx-c" data-c="${esc(c.id)}" title="${esc(courseTip(c))}">${
+          c.slot !== L ? `<small>${esc(c.slot)}</small>` : ""}${hl(c.subject)}</button>`).join("")}</td>`;
+    }).join("")}</tr>`).join("");
+  queueMicrotask(() => syncMx());
+  return `<div class="card mx${withBan ? " has-ban" : ""}" style="--n:${cols.length}">
+    <div class="mx-head" aria-hidden="true"><table>${group}${head(slotTag)}</table></div>
+    <div class="mx-body"><table class="st">${group}${head(esc)}<tbody>${body}</tbody></table></div></div>`;
+}
+
+/* 머리줄과 본문의 가로 위치를 맞춘다. 다시 그린 뒤에도 보던 열로 돌아온다. */
+let mxLeft = 0;
+const mxEcho = new WeakMap();
+function syncMx(from){
+  if(from){
+    /* 우리가 맞춰 준 쪽에서도 스크롤 신호가 뒤늦게 온다. 그 메아리를 따르면 밀고 있던 쪽이 제자리로 끌려온다. */
+    const echo = mxEcho.get(from) === from.scrollLeft;
+    mxEcho.delete(from);
+    if(echo) return;
+    mxLeft = from.scrollLeft;
+  }
+  for(const el of $$(".mx-head, .mx-body")) if(el !== from && Math.abs(el.scrollLeft - mxLeft) >= 1){
+    el.scrollLeft = mxLeft;
+    mxEcho.set(el, el.scrollLeft);
+  }
+}
+document.addEventListener("scroll", ev => {
+  if(ev.target.classList?.contains("mx-head") || ev.target.classList?.contains("mx-body")) syncMx(ev.target);
+}, { capture:true, passive:true });
+
+const slotChips = s => `<div class="st-cs">${s.courses.map(c =>
+  `<span>${slotTag(c.slot)}<span>${hl(c.subject)}</span></span>`).join("") || '<span class="muted">—</span>'}</div>`;
+
 /* 1. 학생 */
 function drawStudent(){
   const rows = studentRows();
@@ -2546,16 +2740,17 @@ function drawStudent(){
 
   if(!rows.length) return { n:0, html:metrics + emptyBox(M.students.length ? "검색 조건에 맞는 학생이 없습니다" : "수강 신청 자료가 없습니다", "초성(예: ㅎㄱㄷ), 학번, 과목명, 슬롯 코드로 검색해 보세요.") };
 
-  return { n:rows.length, html:metrics + `<div class="card"><table class="sticky-th">
+  /* 학년마다 여는 슬롯이 달라, 한 학년만 볼 때 슬롯 표로 편다 */
+  if(S.grade0) return { n:rows.length, html:metrics + slotMatrix(rows, S.grade0, true) };
+
+  return { n:rows.length, html:metrics + `<div class="card"><table class="sticky-th st">
     <thead><tr><th class="c-id">학번</th><th class="c-n">이름</th><th class="c-n">학급</th><th>신청 선택과목</th><th class="c-c num">과목수</th></tr></thead>
     <tbody>${rows.map(s => `<tr class="row-hit" data-u="${esc(s.id)}">
-      <td class="c-id" data-l="학번">${hl(s.id)}</td>
-      <td class="c-n mn" data-l="이름">${hl(s.name)}</td>
-      <td class="c-n" data-l="학급">${s.ban ? `<button type="button" class="inline-link" data-cls="${s.grade}-${s.ban}">${s.grade}학년 ${s.ban}반</button>` : '<span class="muted">미정</span>'}</td>
-      <td data-l="선택과목"><div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">${
-        s.courses.map(c => `<span style="display:inline-flex;align-items:center;gap:4px">${slotTag(c.slot)}<span>${hl(c.subject)}</span></span>`).join("") || '<span class="muted">—</span>'
-      }</div></td>
-      <td class="c-c num rt-side" data-l="과목">${s.courses.length}과목</td></tr>`).join("")}</tbody>
+      <td class="k-id">${hl(s.id)}</td>
+      <td class="k-n">${nameBtn(s)}</td>
+      <td class="k-b">${s.ban ? `<button type="button" class="inline-link" data-cls="${s.grade}-${s.ban}">${s.grade}학년 ${s.ban}반</button>` : '<span class="muted">미정</span>'}</td>
+      <td class="k-cs">${slotChips(s)}</td>
+      <td class="num hide-s">${s.courses.length}과목</td></tr>`).join("")}</tbody>
   </table></div>` };
 }
 
@@ -2607,44 +2802,67 @@ function drawCourse(){
 /* 3. 학급 */
 function classEntries(g, b){
   const out = M.lessons.filter(r => r.grade === g && !r.slot && forClass(r, b)).map(r => ({ ...r }));
-  for(const slot of uniq(M.times.filter(t => t.grade === g).map(t => t.slot)))
-    for(const t of M.times.filter(t => t.grade === g && t.slot === slot)){
-      const n = M.courses.filter(c => c.grade === g && c.slot.charAt(0) === slot).length;
+  /* 직업반은 몇 슬롯만 듣는다. 아무도 듣지 않는 슬롯까지 이동수업으로 채우지 않는다. */
+  const kids = studentsOf(g, b);
+  const only = allJob(kids) ? new Set(kids.flatMap(s => s.courses.map(c => c.slot.charAt(0)))) : null;
+  for(const slot of uniq(M.times.filter(t => t.grade === g).map(t => t.slot))){
+    if(only && !only.has(slot)) continue;
+    const n = M.courses.filter(c => c.grade === g && c.slot.charAt(0) === slot).length;
+    for(const t of M.times.filter(t => t.grade === g && t.slot === slot))
       out.push({ grade:g, ban:b, bans:[], day:t.day, period:t.period, slot,
                  subject:`이동수업 (${n}강좌)`, teacher:"", room:"", pickSlot:true });
-    }
+  }
   return out;
 }
+const allJob = list => list.length > 0 && list.every(s => s.job);
+
+const slotWhen = (g, L) => uniq(M.times.filter(t => t.grade === g && t.slot === L)
+  .sort((a, b) => (DAY_IX.get(a.day) - DAY_IX.get(b.day)) || (a.period - b.period)).map(t => `${t.day}${t.period}`));
+
+/* 이 반이 슬롯마다 어디로 몇 명씩 흩어지는지. 접어 두고, 펼친 상태는 다시 그려도 남긴다. */
+let mvOpen = false;
+document.addEventListener("toggle", ev => { if(ev.target.classList?.contains("mv")) mvOpen = ev.target.open; }, true);
+
+function moveBoard(g, list){
+  const cols = slotCols(g).filter(L => list.some(s => inSlot(s, L).length));
+  if(!cols.length) return "";
+  return `<details class="card mv"${mvOpen ? " open" : ""}><summary>슬롯별 이동 현황<span>슬롯마다 이 반 학생이 가는 강좌·장소·인원</span></summary>
+    <div class="mv-grid">${cols.map(L => {
+      const tally = new Map();
+      for(const s of list) for(const c of inSlot(s, L)) tally.set(c, (tally.get(c) || 0) + 1);
+      const none = list.filter(s => !s.job && !inSlot(s, L).length).length;
+      return `<section><h3>${slotTag(L)} ${slotWhen(g, L).join(" · ")}</h3><ul>${[...tally].sort((a, b) => b[1] - a[1]).map(([c, n]) =>
+        `<li><button type="button" class="inline-link" data-c="${esc(c.id)}" title="${esc(courseTip(c))}">${
+          c.slot !== L ? `[${esc(c.slot)}] ` : ""}${esc(c.subject)}</button><span title="${esc(c.room)}">${esc(c.room || "장소 미정")}</span><b>${n}명</b></li>`).join("")}${
+        none ? `<li><i class="muted" style="font-style:normal">신청 없음</i><span></span><b class="muted">${none}명</b></li>` : ""}</ul></section>`;
+    }).join("")}</div></details>`;
+}
+
+const classRows = (g, b) => studentsOf(g, b).filter(s => hit(s.id, s.name, ...s.courses.map(c => `${c.slot} ${c.subject}`)));
 
 function drawClass(){
   const g = S.cg, b = S.ban;
   if(!b) return { n:0, html:emptyBox("상단에서 조회할 반을 선택해 주세요") };
   const entries = classEntries(g, b);
   const allStudents = studentsOf(g, b);
-  const list = allStudents.filter(s => hit(s.id, s.name, ...s.courses.map(c => `${c.slot} ${c.subject}`)));
+  const list = classRows(g, b);
 
+  /* 명단은 신청 시트에서만 온다. 신청이 없는 1학년에 '0명' 이라고 적지 않는다. */
   const metrics = `<div class="metrics">
     <div class="metric-card">선택 학급 <b>${g}학년 ${b}반</b></div>
-    <div class="metric-card">재적 인원 <b>${allStudents.length}명</b></div>
+    ${allStudents.length ? `<div class="metric-card">재적 인원 <b>${allStudents.length}명</b></div>` : ""}
     <div class="metric-card">주간 편성 <b>${entries.length}시간</b></div>
   </div>`;
 
-  const tt = entries.length ? ttHTML(entries, { grade:g, gaps:true }) : emptyBox("이 학급의 시간표 자료가 없습니다");
-  const roster = list.length ? `<div class="card"><table>
-    <thead><tr><th class="c-id">학번</th><th class="c-n">이름</th><th>신청 선택과목</th><th class="c-c num">과목수</th></tr></thead>
-    <tbody>${list.map(s => `<tr class="row-hit" data-u="${esc(s.id)}">
-      <td class="c-id" data-l="학번">${hl(s.id)}</td>
-      <td class="c-n mn" data-l="이름">${hl(s.name)}</td>
-      <td data-l="선택과목"><div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">${
-        s.courses.map(c => `<span style="display:inline-flex;align-items:center;gap:4px">${slotTag(c.slot)}<span>${hl(c.subject)}</span></span>`).join("") || '<span class="muted">—</span>'
-      }</div></td>
-      <td class="c-c num rt-side" data-l="과목">${s.courses.length}과목</td></tr>`).join("")}</tbody></table></div>`
+  const tt = entries.length ? ttHTML(entries, { grade:g, gaps:!allJob(allStudents) }) : emptyBox("이 학급의 시간표 자료가 없습니다");
+  const roster = list.length ? slotMatrix(list, g)
     : emptyBox(M.students.some(s => s.grade === g) ? "조건에 맞는 학급 명단이 없습니다" : `${gLabel(g)}은 선택과목 신청 대상 학년이 아닙니다`);
 
   return { n:list.length, html:`${metrics}
     <div class="sec-head"><h2 class="sec-title">${g}학년 ${b}반 주간 시간표</h2><span class="sec-sub">이동수업 칸을 누르면 해당 슬롯 강좌로 이동합니다</span></div>
     ${tt}
-    <div class="sec-head"><h2 class="sec-title">학급 수강 신청 명단</h2><span class="sec-sub">${list.length}명</span></div>
+    ${moveBoard(g, allStudents)}
+    <div class="sec-head"><h2 class="sec-title">학급 수강표</h2><span class="sec-sub">${list.length ? `${list.length}명` : ""}</span></div>
     ${roster}` };
 }
 
@@ -3049,24 +3267,40 @@ function exportStudentsCSV(){
     }
     return r;
   });
-  downloadCSV(`선택과목_학생현황_${S.grade0 ? S.grade0 + "학년" : "전체"}.csv`, [header, ...data]);
+  downloadCSV(`선택과목_학생현황_${S.grade0 ? S.grade0 + "학년" : "전체"}${terms().length ? "_검색결과" : ""}.csv`, [header, ...data]);
+}
+
+/* 화면의 수강표를 그대로 — 학급 화면이면 그 반, 학생 화면이면 고른 학년(검색으로 거른 것까지) */
+function exportMatrixCSV(){
+  const klass = S.view === "klass", g = klass ? S.cg : S.grade0;
+  const rows = klass ? classRows(g, S.ban) : studentRows();
+  if(!g || !rows.length){ toast("내보낼 학생이 없습니다"); return; }
+  const cols = slotCols(g);
+  downloadCSV(`수강표_${klass ? `${g}-${S.ban}` : `${g}학년`}${terms().length ? "_검색결과" : ""}.csv`, [["학번", "이름", "반", ...cols],
+    ...rows.map(s => [s.id, s.name, s.ban || "", ...cols.map(L =>
+      inSlot(s, L).map(c => c.slot !== L ? `${c.subject}(${c.slot})` : c.subject).join(" / "))])]);
 }
 
 function exportCoursesCSV(){
   const rows = courseRows(S.grade);
   if(!rows.length){ toast("내보낼 강좌가 없습니다"); return; }
-  const header = ["학년", "슬롯", "과목명", "담당교사", "수업장소", "신청인원", "강좌표기재인원"];
-  const data = rows.map(c => [c.grade, c.slot, c.subject, c.teacher, c.room, c.count, c.said ?? ""]);
+  /* 강좌표의 인원에는 직업반이 빠져 있다. 따로 적어야 두 숫자가 왜 다른지 안다. */
+  const header = ["학년", "슬롯", "과목명", "담당교사", "수업장소", "신청인원", "그중 직업반", "강좌표기재인원"];
+  const data = rows.map(c => [c.grade, c.slot, c.subject, c.teacher, c.room, c.count, c.job, c.said ?? ""]);
   downloadCSV(`선택과목_${S.grade}학년_강좌표.csv`, [header, ...data]);
 }
 
-function exportRosterCSV(courseId){
+/* 명렬표 화면에서는 보이는 목록(검색으로 거른 것)을, 강좌 서랍에서는 수강생 전부를 내려받는다 */
+function exportRosterCSV(courseId, shown = false){
   const c = IX.course.get(courseId || S.course);
   if(!c){ toast("강좌를 먼저 선택해 주세요"); return; }
-  const hd = rosterHeads();
+  const list = shown ? c.roster.filter(s => hit(s.id, s.name)) : c.roster;
+  if(!list.length){ toast("내보낼 수강생이 없습니다"); return; }
+  /* 제목이 빈 열은 엑셀에서 걸러 보기가 안 되므로 이름을 붙인다 */
+  const hd = rosterHeads().map((h, i) => h || `기록${i + 1}`);
   const header = ["연번", "학번", "이름", "학년", "반", ...hd];
-  const data = c.roster.map((s, i) => [i + 1, s.id, s.name, s.grade, s.ban || "", ...hd.map(() => "")]);
-  downloadCSV(`출석부_${c.grade}학년_${c.slot}_${c.subject}.csv`, [header, ...data]);
+  const data = list.map((s, i) => [i + 1, s.id, s.name, s.grade, s.ban || "", ...hd.map(() => "")]);
+  downloadCSV(`출석부_${c.grade}학년_${c.slot}_${c.subject}${list.length < c.roster.length ? "_검색결과" : ""}.csv`, [header, ...data]);
 }
 
 /* ============ 상세 슬라이드 인스펙터 (#ddlg) ============ */
@@ -3183,273 +3417,519 @@ function fillDetail(){
     </table></div>` : '<p class="muted">수강생이 없습니다</p>'}`;
 }
 
-/* ============ A4 원페이지 스마트 인쇄 스튜디오 ============ */
+/* ============ 인쇄 스튜디오 ============ */
+/* 장(sheet) 하나가 A4 한 장이다. 무엇을(kind) 어디까지(scope) 찍을지 고르면 장 목록이 정해지고, 장은 그때그때
+   하나씩 지어 글자 크기를 맞춘다. 미리보기는 보고 있는 한 장만, 인쇄는 전부를 조금씩 나눠 짓는다. */
 const SIZE = { portrait:{ w:196, h:281 }, landscape:{ w:283, h:194 } };
-const P = { max:11, min:6.2 };
+const P = { max:11, min:6.2, ok:7.4 };
 const mm = v => v * 96 / 25.4;
-const PR = { view:"", studentId:"", fit:null, page:"portrait" };
+const pageRule = page => `@page{size:A4 ${page};margin:7mm}`;
+
+const KINDS = {
+  tt:     { label:"주간 시간표",      page:"portrait",  opts:["teacher", "room"] },
+  mx:     { label:"수강표",           page:"landscape", opts:[] },
+  st:     { label:"학생 개인 시간표", page:"portrait",  opts:["teacher", "room"] },
+  roster: { label:"출석부",           page:"landscape", opts:["room", "count", "ban", "group", "note"] },
+  teacher:{ label:"교사 시간표",      page:"portrait",  opts:["room"] },
+  room:   { label:"장소 시간표",      page:"portrait",  opts:["teacher"] },
+  course: { label:"강좌표",           page:"portrait",  opts:["teacher", "room", "count"] }
+};
+const PRINT_OPTS = { teacher:"담당 교사 표시", room:"수업 장소 표시", count:"수강 인원 표시",
+                     ban:"반 열 넣기", group:"반이 바뀌는 줄 굵게", note:"비고 열 넣기" };
+
+const PR = { view:"", id:"", kind:"", scope:"", per:1, page:"portrait", sheets:[], i:0, run:0, held:false };
+/* 화면마다 마지막에 고른 인쇄물·범위. 저장하지 않으므로 앱을 새로 열면 늘 '지금 보는 하나' 부터다. */
+const LAST = {};
+
 const stamp = () => new Date().toLocaleDateString("ko-KR", { year:"numeric", month:"2-digit", day:"2-digit" });
-const qNote = () => S.q.trim() && PR.view !== "student_one" ? `필터: ${S.q.trim()}` : "";
+/* 연결이 안 돼 기기 사본으로 찍을 때는 언제 받은 자료인지 종이에 남긴다 */
+const paperFoot = (note = "") => `<div class="pf"><span>${esc(note)}</span><span>${!lastLoad && cachedAt
+  ? `${new Date(cachedAt).toLocaleString("ko-KR", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false })} 저장본 · ` : ""}출력일: ${stamp()}</span></div>`;
 
-const defaultPageOf = v => v === "roster" ? "landscape" : "portrait";
+/* ---- 무엇을 · 어디까지 ---- */
+const kindsOf = view => view === "student_one" ? ["st"]
+  : view === "klass" ? (studentsOf(S.cg, S.ban).length ? ["tt", "mx", "st"] : ["tt"]) : [view];
+const byBan = (a, b) => a.ban - b.ban || a.id.localeCompare(b.id);
 
+/* [이름표, 보이는 말, 찍을 것들]. 맨 앞이 언제나 가장 좁은 범위다. */
+function scopeList(kind = PR.kind){
+  const one = PR.view === "student_one" ? IX.student.get(PR.id) : null;
+  const g = one ? one.grade : S.cg, b = one ? one.ban : S.ban;
+  const cls = g => bansOf(g).map(b => [g, b]);
+  switch(kind){
+    case "tt": return [["one", `${g}학년 ${b}반`, [[g, b]]], ["grade", `${g}학년 전체`, cls(g)],
+      ["all", "전교", [...IX.classes.keys()].sort().flatMap(cls)]];
+    case "mx": return [["one", `${g}학년 ${b}반`, [[g, b]]],
+      ["grade", `${g}학년 전체`, cls(g).filter(([g, b]) => studentsOf(g, b).length)]];
+    case "st": return [...(one ? [["one", one.name, [one]]] : []),
+      ...(b ? [["klass", `${g}학년 ${b}반`, studentsOf(g, b)]] : []),
+      /* 반별로 나눠 주기 쉽게 반 → 학번 순 */
+      ["grade", `${g}학년 전체`, M.students.filter(s => s.grade === g).sort(byBan)]];
+    case "teacher": return [["one", S.teacher, [S.teacher]],
+      ["all", "전체 교사", IX.teachers.filter(t => M.lessons.some(r => hasTeacher(r.teacher, t)))]];
+    case "room": return [["one", S.room, [S.room]], ["all", "전체 장소", IX.rooms.filter(r => roomLessons(r).length)]];
+    case "course": return [["one", gLabel(S.grade), [S.grade]], ["all", "2·3학년", [2, 3]]];
+  }
+  const c = IX.course.get(PR.id || S.course);
+  if(!c) return [["one", "", []]];
+  const L = c.slot.charAt(0), some = f => M.courses.filter(x => x.count && f(x));
+  return [["one", `${c.subject} [${c.slot}]`, [c]],
+    ["slot", `${gLabel(c.grade)} 슬롯 ${L} 전체`, some(x => x.grade === c.grade && x.slot.charAt(0) === L)],
+    ...(teachersOf(c.teacher).some(realTeacher) ? [["teacher", `${c.teacher} 선생님 강좌`, some(x => shareTeacher(x.teacher, c.teacher))]] : []),
+    ["grade", `${gLabel(c.grade)} 전체`, some(x => x.grade === c.grade)]];
+}
+
+/* 찍을 것들 → 장 목록. html 은 부를 때 짓는다. key 가 같은 장은 한 묶음(두 장으로 나뉜 명렬표)이다. */
+function sheetsOf(kind, list){
+  if(kind === "tt") return list.map(([g, b]) => ({ name:`${g}학년 ${b}반`, key:`${g}-${b}`, html:() => classPaper(g, b) }));
+  if(kind === "mx") return list.map(([g, b]) => ({ name:`${g}학년 ${b}반`, key:`${g}-${b}`, html:() => matrixPaper(g, b) }));
+  if(kind === "teacher") return list.map(t => ({ name:t, key:t, html:() => teacherPaper(t) }));
+  if(kind === "room") return list.map(r => ({ name:r, key:r, html:() => roomPaper(r) }));
+  if(kind === "course") return list.map(g => ({ name:gLabel(g), key:g, html:() => coursePaper(g) }));
+  if(kind === "st"){
+    if(PR.per === 1 || list.length < 2) return list.map(s => ({ name:`${s.name} (${s.id})`, key:s.id, html:() => studentPaper(s) }));
+    /* 한 장에 네 명. 반이 바뀌면 새 장에서 시작해야 반별로 나눠 줄 수 있다. */
+    const out = [];
+    for(const s of list){
+      let four = out.at(-1);
+      if(!four || four.length === 4 || four[0].ban !== s.ban) out.push(four = []);
+      four.push(s);
+    }
+    return out.map(four => ({ quad:true, key:four[0].id, name:four.length > 1 ? `${four[0].name} 외 ${four.length - 1}명` : four[0].name,
+      html:() => four.map(s => `<div class="quad">${studentPaper(s, true)}</div>`).join("") }));
+  }
+  const cap = rosterCap();
+  return list.flatMap(c => {
+    const rows = S.print.ban || S.print.group ? [...c.roster].sort(byBan) : c.roster;
+    const n = Math.max(1, Math.ceil(rows.length / cap)), per = Math.ceil(rows.length / n);
+    return Array.from({ length:n }, (_, k) => ({ key:c.id, name:`${c.subject} [${c.slot}]${n > 1 ? ` ${k + 1}/${n}` : ""}`,
+      html:() => rosterPaper(c, rows.slice(k * per, (k + 1) * per), k * per, n > 1 ? ` (${k + 1}/${n})` : "") }));
+  });
+}
+
+/* 명렬표 한 장에 읽을 만한 크기(P.ok)로 들어가는 줄 수. 넘치면 글자를 줄이지 않고 장을 나눈다.
+   줄 높이는 용지·열 구성에만 달려 있어 한 번 재면 모든 강좌에 통한다. */
+const capMemo = new Map();
+function rosterCap(){
+  const key = JSON.stringify([PR.page, rosterHeads(), S.print]);
+  if(!capMemo.has(key)){
+    const c = M.courses.reduce((a, b) => b.count > a.count ? b : a, M.courses[0]);
+    if(!c?.count) return 40;
+    const size = SIZE[PR.page], el = sheetBox(size);
+    el.innerHTML = rosterPaper(c, c.roster.slice(0, 20), 0, " (1/2)");
+    $("#bench").replaceChildren(el);
+    const paper = $(".paper", el);
+    paper.style.width = `${size.w}mm`;
+    paper.style.setProperty("--pf", `${P.ok}pt`);
+    const body = $("tbody", paper).getBoundingClientRect().height;
+    const row = body / Math.min(20, c.count), rest = paper.getBoundingClientRect().height - body;
+    el.remove();
+    if(!(row > 0)) return 40;
+    capMemo.set(key, Math.max(10, Math.floor((mm(size.h) - 2 - rest) / row) - 1));
+  }
+  return capMemo.get(key);
+}
+
+/* ---- 종이에 적는 것 ---- */
 function paperTT(entries, opts = {}){
-  const maxP = Math.min(9, Math.max(7, ...entries.map(e => e.period || 0)));
+  const maxP = Math.min(15, Math.max(7, ...entries.map(e => e.period || 0)));
+  const on = periodSet(opts.grade || 0);
   const grid = new Map();
   for(const e of entries){
     const k = `${e.day}|${e.period}`;
     if(!grid.has(k)) grid.set(k, []);
     grid.get(k).push(e);
   }
+  /* 칸이 좁으니 '2학년 1반' 은 '2-1반' 으로 줄여 적는다. \u2060 은 붙임표에서 줄이 갈리지 않게 한다. */
+  const place = r => String(r || "").replace(/(\d)학년 (\d+)반/g, "$1-\u2060$2반");
+  const line = (title, metas) => `<span class="pe"><b>${esc(title)}</b>${metas.map(m => m ? `<i>${esc(m)}</i>` : "").join("")}</span>`;
   const one = e => {
     const own = e.room && e.grade && e.ban && e.room === `${e.grade}학년 ${e.ban}반`;
-    const meta = [
+    const bans = e.bans.length ? e.bans : (e.ban ? [e.ban] : []);
+    return line(e.subject, [[
       e.slot && !SPECIAL[e.subject] ? `[${e.slot}]` : "",
-      opts.bans ? (e.bans.length ? e.bans : (e.ban ? [e.ban] : [])).map(b => `${e.grade}-${b}`).join("·") + "반" : "",
+      opts.bans && bans.length ? `${e.grade}-${bans.join("·")}반` : "",
       e.bans.length && e.ban && !opts.bans ? `${splitNo(e)}분반` : "",
       S.print.teacher && !opts.noTeacher ? e.teacher : "",
-      S.print.room && !own && (!opts.noRoom || e.room !== opts.room) ? e.room : ""
-    ].filter(Boolean).join(" · ");
-    return `<span class="pe"><b>${esc(e.subject)}</b>${meta ? `<i>${esc(meta)}</i>` : ""}</span>`;
+      S.print.room && !own && (!opts.noRoom || e.room !== opts.room) ? place(e.room) : ""
+    ].filter(Boolean).join(" · ")]);
   };
+  /* 분반 수업은 화면처럼 과목을 한 번만 적고 분반마다 한 줄씩 잇는다 */
+  const merged = list => line(list[0].subject, [...list].sort((a, b) => Number(splitNo(a)) - Number(splitNo(b))).map(e =>
+    [`${splitNo(e)}분반`, S.print.teacher && !opts.noTeacher ? e.teacher : "", S.print.room ? place(e.room) : ""].filter(Boolean).join(" · ")));
+
   const head = `<div class="h">교시</div>` + Array.from({ length:maxP }, (_, i) => `<div class="p">${i + 1}</div>`).join("");
   const cols = DAYS.map(d => `<div class="h">${d}</div>` + Array.from({ length:maxP }, (_, i) => {
-    const list = grid.get(`${d}|${i + 1}`) || [];
-    return `<div class="c">${list.map(one).join("")}</div>`;
+    const k = `${d}|${i + 1}`, list = grid.get(k) || [];
+    if(list.length) return `<div class="c">${mergeable(list) ? merged(list) : list.map(one).join("")}</div>`;
+    /* 빈 칸의 뜻도 화면과 같다 — 원래 수업이 없는 시간은 빗금, 있어야 하는데 비면 '빈 시간' */
+    return on.size && !on.has(k) ? '<div class="c off"></div>'
+      : opts.gaps ? '<div class="c gap"><i>빈 시간</i></div>' : '<div class="c"></div>';
   }).join("")).join("");
-  return `<div class="ptt" style="grid-template-rows:auto repeat(${maxP},minmax(var(--pr,14mm),auto))">${head}${cols}</div>`;
+  return `<div class="ptt" style="grid-template-rows:auto repeat(${maxP},minmax(var(--pr,0px),auto))">${head}${cols}</div>`;
 }
 
-function paperHTML(v){
-  const foot = `<div class="pf"><span>${esc(qNote())}</span><span>출력일: ${stamp()}</span></div>`;
+function studentPaper(s, small = false){
+  const ban = s.ban ? `${s.grade}학년 ${s.ban}반` : gLabel(s.grade);
+  const tt = paperTT(studentEntries(s), { grade:s.grade, gaps:!s.job });
+  if(small) return `<div class="paper"><h1>${esc(s.name)} <small>${esc(s.id)} · ${ban}</small></h1>${tt}</div>`;
+  return `<div class="paper"><h1>${esc(s.name)} (${esc(s.id)}) 주간 시간표</h1>
+    <p class="ps">${ban} · 선택과목: ${esc(s.courses.map(c => `[${c.slot}] ${c.subject}`).join(" · ") || "없음")}</p>
+    ${tt}${paperFoot()}</div>`;
+}
 
-  if(v === "student_one"){
-    const s = IX.student.get(PR.studentId);
-    if(!s) return `<div class="paper"><h1>학생 정보를 찾을 수 없습니다</h1></div>`;
-    const entries = studentEntries(s);
-    const subjSummary = s.courses.map(c => `[${c.slot}] ${c.subject}`).join(" · ");
-    return `<div class="paper">
-      <h1>${esc(s.name)} (${esc(s.id)}) 주간 시간표</h1>
-      <p class="ps">${s.ban ? `${s.grade}학년 ${s.ban}반` : gLabel(s.grade)} · 선택과목: ${esc(subjSummary || "없음")}</p>
-      ${paperTT(entries)}${foot}
-    </div>`;
-  }
+function classPaper(g, b){
+  const list = studentsOf(g, b);
+  /* 명단은 신청 시트에서 온다. 신청이 없는 학년에 '재적 0명' 이라고 적으면 틀린 말이 된다. */
+  return `<div class="paper"><h1>${g}학년 ${b}반 주간 시간표</h1>
+    ${list.length ? `<p class="ps">재적 ${list.length}명</p>` : ""}
+    ${paperTT(classEntries(g, b), { grade:g, gaps:!allJob(list) })}${paperFoot()}</div>`;
+}
 
-  if(v === "roster"){
-    const c = IX.course.get(S.course);
-    if(!c) return `<div class="paper"><h1>강좌를 선택해 주세요</h1></div>`;
-    const hd = rosterHeads();
-    return `<div class="paper"><h1>${esc(`${gLabel(c.grade)} ${c.subject}`)} 출석부</h1>
-      <p class="ps">슬롯 ${esc(c.slot)} · 담당: ${esc(c.teacher || "미정")}${
-        S.print.room ? ` · 장소: ${esc(c.room || "미정")}` : ""}${S.print.count ? ` · 수강 ${c.count}명` : ""}</p>
-      <table><colgroup><col style="width:9mm"><col style="width:16mm"><col style="width:18mm">
-        ${hd.map(() => "<col>").join("")}</colgroup>
-      <thead><tr><th>연번</th><th>학번</th><th>이름</th>${hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-      <tbody>${c.roster.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.id)}</td><td>${esc(s.name)}</td>
-        ${hd.map(() => "<td></td>").join("")}</tr>`).join("")
-        || `<tr><td colspan="${hd.length + 3}" class="pn">수강생 없음</td></tr>`}</tbody></table>${foot}</div>`;
-  }
+function matrixPaper(g, b){
+  const cols = slotCols(g), list = studentsOf(g, b);
+  return `<div class="paper mxp"><h1>${g}학년 ${b}반 선택과목 수강표</h1><p class="ps">${list.length}명</p>
+    <table><colgroup><col style="width:13mm"><col style="width:15mm">${cols.map(() => "<col>").join("")}</colgroup>
+    <thead><tr><th>학번</th><th>이름</th>${cols.map(L => `<th>${esc(L)}<small>${slotWhen(g, L).join("·")}</small></th>`).join("")}</tr></thead>
+    <tbody>${list.map(s => `<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td>${cols.map(L => {
+      const mine = inSlot(s, L);
+      return mine.length ? `<td class="l">${mine.map(c => esc(c.slot !== L ? `[${c.slot}] ${c.subject}` : c.subject)).join("<br>")}</td>` : '<td class="pn">—</td>';
+    }).join("")}</tr>`).join("")}</tbody></table>${paperFoot()}</div>`;
+}
 
-  if(v === "klass"){
-    const g = S.cg, b = S.ban;
-    const list = studentsOf(g, b);
-    return `<div class="paper"><h1>${g}학년 ${b}반 주간 시간표</h1>
-      <p class="ps">재적 ${list.length}명</p>
-      ${b ? paperTT(classEntries(g, b)) : ""}${foot}</div>`;
-  }
+/* rows 는 이 장에 찍을 줄, at 은 앞 장까지 찍은 줄 수, part 는 '(1/2)' 표시 */
+function rosterPaper(c, rows, at, part){
+  const hd = rosterHeads(), { ban, note, group } = S.print;
+  return `<div class="paper"><h1>${esc(`${gLabel(c.grade)} ${c.subject}`)} 출석부${part}</h1>
+    <p class="ps">슬롯 ${esc(c.slot)} · 담당: ${esc(c.teacher || "미정")}${
+      S.print.room ? ` · 장소: ${esc(c.room || "미정")}` : ""}${S.print.count ? ` · 수강 ${c.count}명${c.job ? `(직업반 ${c.job}명 포함)` : ""}` : ""}</p>
+    <table><colgroup><col style="width:9mm"><col style="width:16mm"><col style="width:18mm">${ban ? '<col style="width:8mm">' : ""}
+      ${hd.map(() => "<col>").join("")}${note ? '<col style="width:28mm">' : ""}</colgroup>
+    <thead><tr><th>연번</th><th>학번</th><th>이름</th>${ban ? "<th>반</th>" : ""}${hd.map(h => `<th>${esc(h)}</th>`).join("")}${note ? "<th>비고</th>" : ""}</tr></thead>
+    <tbody>${rows.map((s, i) => `<tr${group && i && rows[i - 1].ban !== s.ban ? ' class="g"' : ""}><td>${at + i + 1}</td><td>${esc(s.id)}</td><td>${esc(s.name)}</td>${
+      ban ? `<td>${s.ban || "-"}</td>` : ""}${hd.map(() => "<td></td>").join("")}${note ? "<td></td>" : ""}</tr>`).join("")
+      || `<tr><td colspan="${hd.length + 3 + ban + note}" class="pn">수강생 없음</td></tr>`}</tbody></table>${paperFoot()}</div>`;
+}
 
-  if(v === "teacher"){
-    const entries = M.lessons.filter(r => hasTeacher(r.teacher, S.teacher));
-    return `<div class="paper"><h1>${esc(S.teacher)} 선생님 주간 시간표</h1>
-      <p class="ps">주간 ${entries.length}시간</p>
-      ${paperTT(entries, { bans:true, noTeacher:true })}${foot}</div>`;
-  }
+function teacherPaper(t){
+  const entries = M.lessons.filter(r => hasTeacher(r.teacher, t));
+  return `<div class="paper"><h1>${esc(t)} 선생님 주간 시간표</h1>
+    <p class="ps">주간 ${entries.length}시간</p>
+    ${paperTT(entries, { bans:true, noTeacher:true })}${paperFoot()}</div>`;
+}
 
-  if(v === "room"){
-    const entries = roomLessons(S.room);
-    return `<div class="paper"><h1>${esc(S.room)} 사용 시간표</h1>
-      <p class="ps">주간 ${entries.length}시간</p>
-      ${paperTT(entries, { bans:true, noRoom:true, room:S.room })}${foot}</div>`;
-  }
+function roomPaper(r){
+  const entries = roomLessons(r);
+  return `<div class="paper"><h1>${esc(r)} 사용 시간표</h1>
+    <p class="ps">주간 ${entries.length}시간</p>
+    ${paperTT(entries, { bans:true, noRoom:true, room:r })}${paperFoot()}</div>`;
+}
 
-  const rows = courseRows(S.grade);
-  return `<div class="paper"><h1>${gLabel(S.grade)} 선택과목 개설 강좌표</h1>
+function coursePaper(g){
+  const rows = courseRows(g), { teacher, room, count } = S.print;
+  return `<div class="paper"><h1>${gLabel(g)} 선택과목 개설 강좌표</h1>
     <p class="ps">총 ${rows.length}개 강좌 · 연인원 ${rows.reduce((a, c) => a + c.count, 0)}명</p>
     <table><colgroup><col style="width:14mm"><col>
-      ${S.print.teacher ? '<col style="width:26mm">' : ""}${S.print.room ? '<col style="width:34mm">' : ""}
-      ${S.print.count ? '<col style="width:14mm">' : ""}</colgroup>
-    <thead><tr><th>슬롯</th><th>과목명</th>${S.print.teacher ? "<th>교사</th>" : ""}
-      ${S.print.room ? "<th>장소</th>" : ""}${S.print.count ? "<th>인원</th>" : ""}</tr></thead>
+      ${teacher ? '<col style="width:26mm">' : ""}${room ? '<col style="width:34mm">' : ""}${count ? '<col style="width:14mm">' : ""}</colgroup>
+    <thead><tr><th>슬롯</th><th>과목명</th>${teacher ? "<th>교사</th>" : ""}${room ? "<th>장소</th>" : ""}${count ? "<th>인원</th>" : ""}</tr></thead>
     <tbody>${rows.map(c => `<tr><td>${esc(c.slot)}</td><td class="l">${esc(c.subject)}</td>
-      ${S.print.teacher ? `<td>${esc(c.teacher || "-")}</td>` : ""}
-      ${S.print.room ? `<td>${esc(c.room || "-")}</td>` : ""}
-      ${S.print.count ? `<td>${c.count}</td>` : ""}</tr>`).join("")}</tbody></table>${foot}</div>`;
+      ${teacher ? `<td>${esc(c.teacher || "-")}</td>` : ""}${room ? `<td>${esc(c.room || "-")}</td>` : ""}${count ? `<td>${c.count}</td>` : ""}</tr>`).join("")
+      || `<tr><td colspan="${2 + teacher + room + count}" class="pn">강좌 없음</td></tr>`}</tbody></table>${
+      paperFoot(S.q.trim() ? `검색: ${S.q.trim()}` : "")}</div>`;
 }
 
-function fitPaper(stage, size){
-  const paper = stage.querySelector(".paper");
+/* ---- 한 장 짓기 ---- */
+function sheetBox(size){
+  const el = document.createElement("div");
+  el.className = "sheet";
+  el.style.width = `${size.w}mm`;
+  el.style.height = `${size.h}mm`;
+  return el;
+}
+
+function makeSheet(sh){
+  const size = SIZE[PR.page], el = sheetBox(size);
+  el.innerHTML = sh.html();
+  $("#bench").replaceChildren(el);
+  let pt;
+  if(sh.quad){
+    /* 자르는 선 양쪽으로 5mm 씩 띄운다 */
+    el.classList.add("is-quad");
+    const q = { w:size.w / 2 - 5, h:size.h / 2 - 5 };
+    pt = Math.min(...$$(".quad", el).map((box, i) => {
+      box.style.left = i % 2 ? `${size.w / 2 + 5}mm` : "0";
+      box.style.top = i > 1 ? `${size.h / 2 + 5}mm` : "0";
+      return fitPaper($(".paper", box), q);
+    }));
+  }else pt = fitPaper($(".paper", el), size);
+  el.remove();
+  return { el, pt };
+}
+
+/* 종이 폭에 맞춰 놓고, 넘치지 않는 가장 큰 글자를 찾은 뒤 남는 세로를 줄들이 나눠 갖게 한다. 돌려주는 값은 실제 글자 크기(pt). */
+function fitPaper(paper, size){
   const limH = mm(size.h) - 2, limW = mm(size.w);
   paper.style.width = `${size.w}mm`;
   paper.style.removeProperty("--pr");
   paper.style.removeProperty("--pp");
   paper.style.transform = "none";
 
-  const at = s => { paper.style.setProperty("--pf", `${s}pt`); return paper.getBoundingClientRect().height; };
+  const tall = () => paper.getBoundingClientRect().height;
+  const at = s => { paper.style.setProperty("--pf", `${s}pt`); return tall(); };
   const best = () => {
     if(at(P.max) <= limH) return P.max;
-    let lo = P.min, hi = P.max;
-    for(let i = 0; i < 12; i++){ const mid = (lo + hi) / 2; if(at(mid) <= limH) lo = mid; else hi = mid; }
-    return Math.floor(lo * 100) / 100;
+    /* 0.1pt 단위로만 찾는다. 장마다 같은 크기를 다시 쓰게 되어 여러 장을 지을 때 훨씬 빠르다. */
+    let lo = Math.round(P.min * 10), hi = Math.round(P.max * 10);
+    while(hi - lo > 1){ const mid = (lo + hi) >> 1; if(at(mid / 10) <= limH) lo = mid; else hi = mid; }
+    return lo / 10;
   };
   const settle = () => {
     let font = best();
-    at(font);
-    for(let i = 0; i < 40 && paper.getBoundingClientRect().height > limH && font > P.min; i++){
-      font = Math.max(P.min, Math.round((font - 0.05) * 100) / 100);
-      at(font);
-    }
+    /* 글자를 줄이다 줄바꿈이 달라지면 되레 길어질 때가 있다. 들어갈 때까지 조금씩 더 줄인다. */
+    while(at(font) > limH && font > P.min) font = Math.max(P.min, Math.round(font * 10 - 1) / 10);
     return font;
   };
   let font = settle();
-  if(paper.getBoundingClientRect().height > limH){
+  if(tall() > limH){
     paper.style.setProperty("--pp", "0.5px");
     font = settle();
   }
-  let h = paper.getBoundingClientRect().height;
   const wide = paper.scrollWidth > limW + 1 ? limW / paper.scrollWidth : 1;
-  let scale = Math.min(1, wide, limH / h);
+  let scale = Math.min(1, wide, limH / tall());
 
   if(scale >= 1){
-    let count = paper.querySelectorAll("tbody tr").length;
-    if(!count){
-      const tt = paper.querySelector(".ptt");
-      count = tt ? Math.max(1, tt.style.gridTemplateRows.match(/repeat\((\d+)/)?.[1] || 7) : 1;
-    }
-    const cap = mm(paper.querySelector(".ptt") ? 42 : 18);
-    let lo = 0, hi = Math.min(limH / Math.max(count, 1), cap);
-    for(let i = 0; i < 12; i++){
-      const mid = (lo + hi) / 2;
-      paper.style.setProperty("--pr", `${mid}px`);
-      if(paper.getBoundingClientRect().height <= limH) lo = mid; else hi = mid;
-    }
-    paper.style.setProperty("--pr", `${Math.floor(lo * 100) / 100}px`);
-    h = paper.getBoundingClientRect().height;
-    scale = Math.min(1, limH / h);
+    /* 남은 높이를 낮은 줄부터 물 붓듯 채운다. 여러 번 재지 않고 한 번에 셈한다. */
+    const tt = $(".ptt", paper);
+    const rows = (tt ? getComputedStyle(tt).gridTemplateRows.split(" ").slice(1).map(parseFloat)
+      : $$("tbody tr", paper).map(r => r.getBoundingClientRect().height)).sort((a, b) => a - b);
+    let sum = limH - tall(), k = 0;
+    do sum += rows[k++]; while(k < rows.length && sum / k > rows[k]);
+    let pr = Math.min(sum / k, mm(tt ? 42 : 18));
+    const lift = () => { paper.style.setProperty("--pr", `${Math.floor(pr * 100) / 100}px`); return tall(); };
+    for(let i = 0; i < 20 && lift() > limH; i++) pr -= 0.2;
+    scale = Math.min(1, limH / tall());
   }
   if(scale < 1) scale *= 0.998;
   paper.style.transform = `scale(${scale})`;
-  return { font, scale, pt:font * scale };
+  return font * scale;
 }
 
-function buildPaper(){
-  $("#pageRule").textContent = `@page{size:A4 ${PR.page};margin:7mm}`;
-  const stage = $("#stage"), prev = stage.style.transform;
-  const size = SIZE[PR.page];
+/* 본문 글꼴은 글자 묶음마다 따로 내려온다. 덜 온 채로 재면 대체 글꼴에 맞춰졌다가 나중에 넘치므로 먼저 받아 둔다.
+   새로 받은 것이 있으면 true. 연결이 느리면 3초만 기다린다. */
+async function needFonts(html){
+  const face = '700 12px "Pretendard Variable"', text = uniq([...html]).join("");
+  try{
+    if(document.fonts.check(face, text)) return false;
+    const got = await Promise.race([document.fonts.load(face, text), new Promise(r => setTimeout(r, 3000))]);
+    return !!got?.length;
+  }catch{ return false; }
+}
+
+/* ---- 미리보기 창 ---- */
+function openPrint(customView = "", id = ""){
+  if(!loaded) return;
+  const view = customView || S.view;
+  if(view !== "student_one" && (!VIEWS[view]?.paper || !printReady(view))){
+    toast(view === "roster" ? "인쇄할 강좌를 먼저 선택해 주세요"
+      : view === "klass" ? "인쇄할 학급을 먼저 선택해 주세요"
+      : view === "room" ? "인쇄할 장소를 먼저 선택해 주세요" : "인쇄할 교사를 먼저 선택해 주세요");
+    return;
+  }
+  if($("#ddlg").open && view === "student_one") $("#ddlg").close();
+  aimPrint(view, id, LAST[view]);
+  if(!$("#pdlg").open) $("#pdlg").showModal();
+  planPrint();
+}
+const printReady = v => v === "klass" ? !!S.ban : v === "teacher" ? !!S.teacher
+  : v === "room" ? !!S.room : v === "roster" ? IX.course.has(S.course) : true;
+const pageOf = (kind, per) => kind === "st" && per === 4 ? "landscape" : KINDS[kind].page;
+
+function aimPrint(view, id, last){
+  const kinds = kindsOf(view), kind = kinds.includes(last?.kind) ? last.kind : kinds[0];
+  Object.assign(PR, { view, id, kind, scope:kind === last?.kind ? last.scope : "", per:last?.per || 1, i:0, page:pageOf(kind, last?.per) });
+}
+
+/* 고른 것이 바뀔 때마다 장 목록을 다시 세우고 보던 장을 보여 준다 */
+function planPrint(){
+  const scopes = scopeList(), cur = scopes.find(x => x[0] === PR.scope) || scopes[0];
+  PR.scope = cur[0];
+  PR.sheets = sheetsOf(PR.kind, cur[2]);
+  PR.i = Math.max(0, Math.min(PR.i, PR.sheets.length - 1));
+  LAST[PR.view] = { kind:PR.kind, scope:PR.scope, per:PR.per };
+  drawPrintOpts(scopes);
+  showSheet();
+}
+
+function drawPrintOpts(scopes){
+  const kinds = kindsOf(PR.view), a = document.activeElement;
+  const back = a?.id ? `#${a.id}` : a?.dataset?.o ? `[data-o="${a.dataset.o}"]` : a?.dataset?.po ? `[data-po="${a.dataset.po}"]` : "";
+  const box = (label, html) => `<div class="pset-group" role="group" aria-label="${label}"><div class="pset-label">${label}</div>${html}</div>`;
+  const pick = (name, v, label, on, side = "", off = false) =>
+    `<label class="chk"><input type="radio" name="${name}" id="${name}-${v}" value="${v}"${on ? " checked" : ""}${off ? " disabled" : ""}>${esc(label)}${side ? `<span>${side}</span>` : ""}</label>`;
+  const seg = (label, on, attr) => `<button type="button" style="flex:1" ${attr} aria-pressed="${on}">${label}</button>`;
+
+  $("#pset").innerHTML = [
+    kinds.length > 1 ? box("인쇄물", kinds.map(k => pick("pk", k, KINDS[k].label, k === PR.kind)).join("")) : "",
+    box("범위", scopes.map(([k, label, list]) => {
+      const n = sheetsOf(PR.kind, list).length;
+      return pick("ps", k, label, k === PR.scope, `${n}장`, !n);
+    }).join("")),
+    PR.kind === "st" && PR.scope !== "one" ? box("한 장에", `<div class="seg" style="width:100%">${
+      [[1, "1명씩"], [4, "4명"]].map(([n, l]) => seg(l, PR.per === n, `id="pp-${n}" data-pp="${n}"`)).join("")}</div>`) : "",
+    box("용지 방향", `<div class="seg" style="width:100%">${
+      [["portrait", "세로"], ["landscape", "가로"]].map(([k, l]) => seg(l, PR.page === k, `data-po="${k}"`)).join("")}</div>`),
+    KINDS[PR.kind].opts.length ? box("표시 항목", `<div class="pset-wrap">${KINDS[PR.kind].opts.map(k => chkInput(PRINT_OPTS[k], "print", k)).join("")}</div>`) : ""
+  ].join("");
+  if(back) $("#pset").querySelector(back)?.focus({ preventScroll:true });
+}
+
+function showSheet(again = false){
+  const n = PR.sheets.length, sh = PR.sheets[PR.i], stage = $("#stage"), size = SIZE[PR.page];
+  $("#pnav").hidden = n < 2;
+  $("#pgo").textContent = n > 1 ? `${n}장 인쇄` : "인쇄";
+  $("#pgo").disabled = !n;
+  if(!sh){ stage.replaceChildren(); $("#fit").textContent = "인쇄할 것이 없습니다"; return; }
+  const { el, pt } = makeSheet(sh);
   stage.style.width = `${size.w}mm`;
   stage.style.height = `${size.h}mm`;
-  stage.style.transform = "none";
-  stage.innerHTML = paperHTML(PR.view);
-  PR.fit = fitPaper(stage, size);
-  stage.style.transform = prev;
-
-  const pt = PR.fit.pt, tight = pt < 7.4;
-  const el = $("#fit");
-  el.className = `fit${tight ? " tight" : ""}`;
-  el.textContent = !tight
-    ? `A4 ${PR.page === "landscape" ? "가로" : "세로"} 1장 자동 맞춤 완료 · 글자 크기 ${pt.toFixed(1)}pt`
-    : `글자 크기 ${pt.toFixed(1)}pt (다소 작음 — 용지 방향을 바꾸거나 표시 항목을 줄여 보세요)`;
+  stage.replaceChildren(el);
+  $("#pno").textContent = `${PR.i + 1} / ${n}`;
+  $("#pnm").textContent = sh.name;
+  const tight = pt < P.ok - 0.05, turn = PR.page === "portrait" ? "가로" : "세로";
+  $("#fit").className = `fit${tight ? " tight" : ""}`;
+  $("#fit").textContent = tight
+    ? `글자가 작습니다(${pt.toFixed(1)}pt). 용지를 ${turn}로 바꾸거나 표시 항목을 줄여 보세요`
+    : `A4 ${PR.page === "landscape" ? "가로" : "세로"} ${n}장 · 글자 크기 ${pt.toFixed(1)}pt`;
+  scaleView();
+  if(!again) needFonts(el.textContent).then(got => { if(got && $("#pdlg").open && PR.sheets[PR.i] === sh) showSheet(true); });
 }
 
 function scaleView(){
   const view = $("#pview"), stage = $("#stage"), size = SIZE[PR.page];
   const w = view.clientWidth - 28;
-  const room2 = Math.max(260, innerHeight * 0.86 - 190);
-  const s = Math.max(0.15, Math.min(1, w / mm(size.w), room2 / mm(size.h)));
+  const h = Math.max(260, innerHeight * 0.88 - ($("#pnav").hidden ? 190 : 232));
+  const s = Math.max(0.15, Math.min(1, w / mm(size.w), h / mm(size.h)));
   stage.style.transform = `scale(${s})`;
   stage.style.marginLeft = `${Math.max(0, (w - mm(size.w) * s) / 2)}px`;
-  view.style.height = `${mm(size.h) * s + 28}px`;
+  view.style.height = `${mm(size.h) * s + 30}px`;
 }
 
-function renderPrintOpts(){
-  const items = [];
-  if(PR.view !== "roster" && PR.view !== "teacher") items.push(chkInput("담당 교사 표시", "print", "teacher"));
-  if(PR.view !== "room") items.push(chkInput("수업 장소 표시", "print", "room"));
-  if(PR.view === "roster" || PR.view === "course") items.push(chkInput("수강 인원 표시", "print", "count"));
-
-  $("#pset").innerHTML = `
-    <div class="pset-group">
-      <div class="pset-label">용지 방향</div>
-      <div class="seg" style="width:100%">
-        <button type="button" style="flex:1" data-po="portrait" aria-pressed="${PR.page === "portrait"}">세로</button>
-        <button type="button" style="flex:1" data-po="landscape" aria-pressed="${PR.page === "landscape"}">가로</button>
-      </div>
-    </div>
-    ${items.length ? `<div class="pset-group"><div class="pset-label">표시 항목</div>${items.join("")}</div>` : ""}
-  `;
+function turnSheet(d){
+  const n = PR.sheets.length;
+  if(n < 2 || printing) return;
+  PR.i = (PR.i + d + n) % n;
+  showSheet();
 }
+$("#pnav").addEventListener("click", ev => { const b = ev.target.closest("[data-pg]"); if(b) turnSheet(num(b.dataset.pg)); });
+$("#pdlg").addEventListener("keydown", ev => {
+  if(ev.target.matches("input") || !["ArrowLeft", "ArrowRight"].includes(ev.key)) return;
+  ev.preventDefault();
+  turnSheet(ev.key === "ArrowLeft" ? -1 : 1);
+});
+$("#pset").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-pp]");
+  if(!b) return;
+  PR.per = num(b.dataset.pp); PR.page = pageOf(PR.kind, PR.per); PR.i = 0;
+  planPrint();
+});
+$("#pset").addEventListener("change", ev => {
+  if(ev.target.name === "pk"){ PR.kind = ev.target.value; PR.scope = ""; PR.page = pageOf(PR.kind, PR.per); }
+  else if(ev.target.name === "ps") PR.scope = ev.target.value;
+  else return;
+  PR.i = 0;
+  planPrint();
+});
+$("#pstop").addEventListener("click", stopPrint);
 
-const printReady = v => v === "klass" ? !!S.ban : v === "teacher" ? !!S.teacher
-  : v === "room" ? !!S.room : v === "roster" ? IX.course.has(S.course) : true;
-
-function openPrint(customView = "", studentId = ""){
-  if(!loaded) return;
-  const targetView = customView || S.view;
-  if(targetView !== "student_one" && (!VIEWS[targetView]?.paper || !printReady(targetView))){
-    toast(targetView === "roster" ? "인쇄할 강좌를 먼저 선택해 주세요"
-      : targetView === "klass" ? "인쇄할 학급을 먼저 선택해 주세요"
-      : targetView === "room" ? "인쇄할 장소를 먼저 선택해 주세요" : "인쇄할 교사를 먼저 선택해 주세요");
-    return;
+/* ---- 인쇄 ---- */
+/* 전부 짓는다. 0.05초마다 손을 놓아 화면이 멈추지 않게 하고, 그 사이에 멈추기를 누르면 그만둔다.
+   첫 묶음 안에 끝나는 작은 일은 진행 표시 없이 바로 넘어간다. */
+async function buildAll(){
+  const run = ++PR.run;
+  for(;;){
+    const data = M.students, els = [];
+    const sheets = sheetsOf(PR.kind, scopeList().find(x => x[0] === PR.scope)?.[2] || []);
+    await needFonts(sheets.map(x => x.html()).join(""));
+    let t = performance.now();
+    for(const sh of sheets){
+      if(performance.now() - t > 50){
+        busyPrint(els.length, sheets.length);
+        await new Promise(r => setTimeout(r));
+        t = performance.now();
+      }
+      if(run !== PR.run) return null;
+      if(M.students !== data) break;       /* 짓는 사이 자료가 새로 들어왔다 — 처음부터 다시 */
+      els.push(makeSheet(sh).el);
+    }
+    if(els.length === sheets.length) return els;
   }
-  if($("#ddlg").open && targetView === "student_one") $("#ddlg").close();
-  PR.view = targetView;
-  PR.studentId = studentId;
-  PR.page = defaultPageOf(targetView);
-  $("#pview").appendChild($("#stage"));
-  renderPrintOpts();
-  if(!$("#pdlg").open) $("#pdlg").showModal();
-  buildPaper();
-  scaleView();
 }
 
-function doPrint(){
-  const stage = $("#stage");
+function busyPrint(done, total){
+  const on = total > 0, was = $("#pstop").hidden;
+  $("#pset").inert = $("#pnav").inert = on;
+  $("#pstop").hidden = $("#pbar").hidden = !on;
+  $("#pgo").hidden = $("#pcancel").hidden = on;
+  if(on){
+    $("#pbar").max = total; $("#pbar").value = done;
+    $("#fit").className = "fit";
+    $("#fit").textContent = `${total}장 가운데 ${done}장 준비했습니다`;
+    if(was) $("#pstop").focus();
+  }else if(!was) $("#pgo").focus();
+}
+
+function stopPrint(){ PR.run++; }
+
+async function doPrint(){
+  if(printing || !PR.sheets.length) return;
+  printing = true;            /* 짓는 동안에는 새로고침을 시작하지 않는다 */
+  let els = null;
+  try{ els = await buildAll(); }
+  finally{ printing = false; busyPrint(0, 0); }
+  if(!els?.length){ if($("#pdlg").open) showSheet(); return; }
+  holdDeck(els, true);
   $("#pdlg").close();
-  $("#proot").appendChild(stage);
-  stage.style.transform = "none";
-  stage.style.marginLeft = "0";
-  printing = true;
-  document.body.classList.add("pr");
-  clearTimeout(printTimer);
-  printTimer = setTimeout(endPrint, 4000);
   print();
 }
 
-function endPrint(){
-  clearTimeout(printTimer);
-  if(!printing) return;
-  printing = false;
-  document.body.classList.remove("pr");
-  if($("#pdlg").open){ $("#pview").appendChild($("#stage")); scaleView(); }
-}
-addEventListener("afterprint", endPrint);
-addEventListener("beforeprint", () => {
-  if(printing || !loaded) return;
-  const open = $("#pdlg").open;
-  if(!open){
-    if($("#ddlg").open && DET.kind === "student"){
-      PR.view = "student_one"; PR.studentId = DET.id; PR.page = "portrait";
-    }else if(VIEWS[S.view]?.paper && printReady(S.view)){
-      PR.view = S.view; PR.page = defaultPageOf(S.view);
-    }else return;
-  }
-  $("#proot").appendChild($("#stage"));
-  $("#stage").style.transform = "none";
-  $("#stage").style.marginLeft = "0";
-  try{ if(!open) buildPaper(); }catch{ return; }
-  printing = true;
+/* 찍을 장을 #deck 에 쌓는다. 화면에는 보이지 않고 @media print 에서만 드러나므로 서둘러 치울 까닭이 없다.
+   치우는 때를 시간이나 afterprint 로 정하면 안 된다 — 휴대폰은 print() 가 곧바로 돌아오고 미리보기에서 설정을
+   바꿀 때마다 다시 그린다. 인쇄 창이 떠 있는 동안에는 이 화면에 손이 닿지 않으니, 다시 손이 닿으면 끝난 것이다. */
+const BACK = ["pointerdown", "pointermove", "keydown", "wheel"];
+function holdDeck(els, held = false){
+  $("#deck").replaceChildren(...els);
+  $("#pageRule").textContent = pageRule(PR.page);
   document.body.classList.add("pr");
-  clearTimeout(printTimer);
-  printTimer = setTimeout(endPrint, 4000);
+  PR.held = held;
+  for(const e of BACK) addEventListener(e, endPrint, { capture:true, passive:true });
+}
+function endPrint(){
+  for(const e of BACK) removeEventListener(e, endPrint, { capture:true });
+  $("#deck").replaceChildren();
+  $("#pageRule").textContent = pageRule("portrait");
+  document.body.classList.remove("pr");
+  PR.held = false;
+}
+
+/* Ctrl+P · 브라우저 메뉴 — 지금 보고 있는 하나만 찍는다. 범위를 넓게 골라 둔 채여도 60장이 나오지 않는다. */
+addEventListener("beforeprint", () => {
+  if(PR.held || !loaded) return;             /* 인쇄 단추로 이미 장을 쌓아 두었다 */
+  let sheets;
+  if($("#pdlg").open) sheets = PR.sheets.filter(x => x.key === PR.sheets[PR.i]?.key);
+  else{
+    const drawer = $("#ddlg").open ? DET.kind : "";
+    const view = drawer === "student" ? "student_one" : drawer === "course" ? "roster"
+      : VIEWS[S.view]?.paper && printReady(S.view) ? S.view : "";
+    if(!view){
+      /* 종이 양식이 없는 화면은 보이는 그대로 찍는다. 슬롯 표는 가로라야 들어간다. */
+      endPrint();
+      if(S.view === "student" && S.grade0) $("#pageRule").textContent = pageRule("landscape");
+      return;
+    }
+    aimPrint(view, drawer ? DET.id : "");
+    sheets = sheetsOf(PR.kind, scopeList()[0][2]);
+  }
+  try{ holdDeck(sheets.map(x => makeSheet(x).el)); }catch{ endPrint(); }
 });
 
 /* ============ 통합 빠른 이동 팔레트 (Ctrl+K) ============ */
@@ -3642,13 +4122,7 @@ document.addEventListener("click", ev => {
     return;
   }
   if(t.dataset.b){ S.ban = num(t.dataset.b); draw(); return; }
-  if(t.dataset.po){
-    PR.page = t.dataset.po;
-    renderPrintOpts();
-    buildPaper();
-    scaleView();
-    return;
-  }
+  if(t.dataset.po){ PR.page = t.dataset.po; planPrint(); return; }
   if(t.dataset.o){
     const [g, k] = t.dataset.o.split(".");
     if(typeof S[g]?.[k] === "boolean"){ S[g][k] = !S[g][k]; draw({ keep:true }); }
@@ -3669,8 +4143,9 @@ document.addEventListener("click", ev => {
     case "pick-clear": S.pick = []; draw({ keep:true }); break;
     case "print": doPrint(); break;
     case "csv-students": exportStudentsCSV(); break;
+    case "csv-matrix": exportMatrixCSV(); break;
     case "csv-courses": exportCoursesCSV(); break;
-    case "csv-roster": exportRosterCSV(S.course); break;
+    case "csv-roster": exportRosterCSV(S.course, true); break;
     case "d-prev": moveDetail(-1); break;
     case "d-next": moveDetail(1); break;
     case "d-roster": toRoster(DET.id); break;
@@ -3706,7 +4181,7 @@ document.addEventListener("change", ev => {
     if(typeof S[g]?.[k] === "boolean"){
       S[g][k] = el.checked;
       savePrefs();
-      if(g === "print"){ buildPaper(); scaleView(); } else draw({ keep:true });
+      if(g === "print") planPrint(); else draw({ keep:true });
     }
     return;
   }
@@ -3772,12 +4247,7 @@ for(const id of ["ddlg", "pdlg", "hdlg", "kdlg", "sdlg"]){
   });
 }
 $("#ddlg").addEventListener("close", () => { DET.kind = ""; DET.id = ""; DET.list = []; });
-$("#pdlg").addEventListener("close", () => {
-  $("#proot").appendChild($("#stage"));
-  $("#stage").style.transform = "none";
-  $("#stage").style.marginLeft = "0";
-  $("#pageRule").textContent = "@page{size:A4 portrait;margin:7mm}";
-});
+$("#pdlg").addEventListener("close", stopPrint);
 $("#sdlg").addEventListener("close", () => draw({ keep:true }));
 $("#setBtn").addEventListener("click", openSettings);
 
